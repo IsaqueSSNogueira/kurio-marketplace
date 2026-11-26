@@ -1,4 +1,3 @@
-
 import {
     createRootRoute,
     createRoute,
@@ -7,76 +6,131 @@ import {
     Link
 } from "@tanstack/react-router";
 
-import { HomePage } from "../pages/homePage/HomePage";
+import { HomePage } from "@/pages/homePage/HomePage";
+
 import { NFTDetailsPage } from "@/pages/marketplace/NFTDetailsPage/NFTDetailsPage";
+import { CartPage } from "@/pages/marketplace/CartPage/CartPage";
+import { CheckoutPage } from "@/pages/marketplace/CheckoutPage/CheckoutPage";
+import { ConfirmationPage } from "@/pages/marketplace/ConfirmationPage/ConfirmationPage";
+
+import { ProfilePage } from "@/pages/account/ProfilePage/ProfilePage";
+import { WalletsPage } from "@/pages/account/WalletsPage/WalletsPage";
+import { FavoritesPage } from "@/pages/account/FavoritesPage/FavoritesPage";
+
 import { validateCatalogSearch } from "./catalogSearch";
 
-// Rota raiz
 const rootRoute = createRootRoute({
 
     component: () => <Outlet />,
 
     notFoundComponent: () => (
-        <div className="
-            flex min-h-screen flex-col items-center
-            justify-center gap-5 bg-[#120D0A]
-            text-[#F5F0EC]
-        ">
+
+        <div className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#120D0A] font-mono text-[#F5F0EC]">
+
             <h1 className="text-2xl font-bold">
                 Página não encontrada
             </h1>
 
-            <Link
-                to="/"
-                className="text-[#D88B4C] underline"
-            >
+            <Link to="/" className="text-[#D88B4C]">
                 Voltar ao início
             </Link>
+
         </div>
+
     )
 
 });
 
-// Página inicial
 export const homeRoute = createRoute({
 
     getParentRoute: () => rootRoute,
-
     path: "/",
-
     validateSearch: validateCatalogSearch,
-
     component: HomePage
 
 });
 
-// Página de detalhes do NFT
 export const nftDetailsRoute = createRoute({
 
     getParentRoute: () => rootRoute,
-
     path: "/nft/$nftId",
-
     component: NFTDetailsPage
 
 });
 
-// Árvore de rotas
-const routeTree = rootRoute.addChildren([
-    homeRoute,
-    nftDetailsRoute
-]);
+export const cartRoute = createRoute({
 
-// Inicialização do Router
-export const router = createRouter({
-    routeTree
+    getParentRoute: () => rootRoute,
+    path: "/cart",
+    component: CartPage
+
 });
 
-// Tipagem do Router
+export const checkoutRoute = createRoute({
+
+    getParentRoute: () => rootRoute,
+    path: "/checkout",
+    component: CheckoutPage
+
+});
+
+export const confirmationRoute = createRoute({
+
+    getParentRoute: () => rootRoute,
+    path: "/confirmation/$orderId",
+    component: ConfirmationPage
+
+});
+
+export const profileRoute = createRoute({
+
+    getParentRoute: () => rootRoute,
+    path: "/profile",
+    component: ProfilePage
+
+});
+
+export const walletsRoute = createRoute({
+
+    getParentRoute: () => rootRoute,
+    path: "/wallets",
+    component: WalletsPage
+
+});
+
+export const favoritesRoute = createRoute({
+
+    getParentRoute: () => rootRoute,
+    path: "/favorites",
+    component: FavoritesPage
+
+});
+
+const routeTree = rootRoute.addChildren([
+
+    homeRoute,
+    nftDetailsRoute,
+    cartRoute,
+    checkoutRoute,
+    confirmationRoute,
+    profileRoute,
+    walletsRoute,
+    favoritesRoute
+
+]);
+
+export const router = createRouter({
+
+    routeTree
+
+});
+
 declare module "@tanstack/react-router" {
 
     interface Register {
+
         router: typeof router;
+
     }
 
 }

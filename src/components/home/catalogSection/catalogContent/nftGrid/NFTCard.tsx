@@ -1,6 +1,8 @@
-import { Heart } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import type { NFT } from "../../../../../types/nft.types";
+
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
+
+import type { NFT } from "@/types/nft.types";
 
 type NFTCardProps = {
     nft: NFT;
@@ -13,6 +15,7 @@ export const NFTCard = ({ nft }: NFTCardProps) => {
     );
 
     return (
+
         <article className="group min-w-0">
 
             <Link
@@ -45,6 +48,7 @@ export const NFTCard = ({ nft }: NFTCardProps) => {
                     />
 
                     {!isAvailable && (
+
                         <span className="
                             absolute bottom-2 left-2
                             rounded bg-[#120D0A]/90
@@ -52,6 +56,7 @@ export const NFTCard = ({ nft }: NFTCardProps) => {
                         ">
                             Esgotado
                         </span>
+
                     )}
 
                 </div>
@@ -66,6 +71,10 @@ export const NFTCard = ({ nft }: NFTCardProps) => {
 
             </Link>
 
+            <p className="mt-1 text-xs capitalize text-[#C7AA8B]">
+                {nft.network}
+            </p>
+
             <div className="mt-1 flex items-center justify-between">
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -75,25 +84,21 @@ export const NFTCard = ({ nft }: NFTCardProps) => {
                     </span>
 
                     {nft.previousPrice && (
+
                         <span className="text-xs text-[#C7AA8B] line-through">
                             {nft.previousPrice} ETH
                         </span>
+
                     )}
 
                 </div>
 
-                <button
-                    type="button"
-                    disabled
-                    title="Favoritos ainda indisponíveis"
-                    aria-label={`Favoritar ${nft.name}`}
-                    className="cursor-not-allowed p-1 text-[#C7AA8B]"
-                >
-                    <Heart size={17} aria-hidden="true" />
-                </button>
+                <FavoriteButton nftId={nft.id} />
 
             </div>
 
         </article>
+
     );
+
 };

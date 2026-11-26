@@ -68,8 +68,8 @@ export const HeaderActions = ({
 
 
             {/* Carrinho */}
-            <a
-                href="/cart"
+            <Link
+                to="/cart"
                 aria-label={
                     isReady && !isCartLoading && !isCartError
                         ? `Carrinho com ${cartQuantity} itens`
@@ -104,7 +104,7 @@ export const HeaderActions = ({
 
                 </span>
 
-            </a>
+            </Link>
 
 
             {/* Sessão */}
@@ -134,6 +134,7 @@ export const HeaderActions = ({
 
                 <div className="flex items-center gap-2">
 
+                    {/* Perfil */}
                     <a
                         id="header-auth-action"
                         href="/profile"
@@ -150,6 +151,8 @@ export const HeaderActions = ({
 
                     </a>
 
+
+                    {/* Logout */}
                     <button
                         type="button"
                         aria-label="Sair da conta"
@@ -168,6 +171,7 @@ export const HeaderActions = ({
 
             ) : (
 
+                /* Login */
                 <button
                     id="header-auth-action"
                     type="button"
@@ -184,6 +188,7 @@ export const HeaderActions = ({
             )}
 
 
+            {/* Erro de logout */}
             {logout.isError && (
 
                 <p

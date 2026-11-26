@@ -29,9 +29,13 @@ export const cartKeys = {
 
     all: ["cart"] as const,
 
-    owner: (ownerId: string) => [
+    owner: (
+        ownerId: string,
+        token: string | null
+    ) => [
         "cart",
-        ownerId
+        ownerId,
+        token
     ] as const
 
 };
@@ -44,22 +48,25 @@ export const useCart = () => {
     const {
         user,
         isLoading: isAuthLoading,
-        session,
-        login,
-        logout
+        isAuthChanging,
+        session
     } = useAuth();
 
-    const ownerId = user?.id ?? "guest";
 
     const token = getToken();
 
-    const queryKey = cartKeys.owner(ownerId);
+    const ownerId = user?.id ?? "guest";
+
+    const queryKey = cartKeys.owner(
+        ownerId,
+        token
+    );
+
 
     const isReady =
         !isAuthLoading &&
+        !isAuthChanging &&
         !session.isError &&
-        !login.isPending &&
-        !logout.isPending &&
         (!token || Boolean(user));
 
 
@@ -78,36 +85,85 @@ export const useCart = () => {
     });
 
 
-    // Sincroniza o cache com a resposta da API
-    const syncCart = async (data: CartResponse) => {
+    // Capturar a sessão no início da operação
+    const captureSession = () => {
 
-        if (getToken() !== token) return;
+        if (!isReady || getToken() !== token) {
 
-        await queryClient.cancelQueries({
-            queryKey,
-            exact: true
-        });
+            throw new Error(
+                "Aguarde a validação da sessão."
+            );
 
-        if (getToken() !== token) return;
+        }
 
-        queryClient.setQueryData(
-            queryKey,
-            data
-        );
-
-        await queryClient.invalidateQueries({
-            queryKey,
-            exact: true
-        });
+        return {
+            token,
+            queryKey
+        };
 
     };
 
 
-    const ensureReady = () => {
+    // Sincronizar o cache da sessão original
+    const syncCart = async (
+        data: CartResponse,
+        _variables: unknown,
+        context: ReturnType<typeof captureSession> | undefined
+    ) => {
 
-        if (!isReady || getToken() !== token) {
-            throw new Error("Aguarde a validação da sessão.");
-        }
+        if (!context) return;
+
+        if (getToken() !== context.token) return;
+
+        const mutationState = queryClient.isMutating({
+
+            predicate: (mutation) => {
+
+                const key = mutation.options.mutationKey;
+
+                return (
+                    key?.[0] === "auth" &&
+                    (
+                        key?.[1] === "login" ||
+                        key?.[1] === "logout"
+                    )
+                );
+
+            }
+
+        });
+
+        if (mutationState > 0) return;
+
+
+        await queryClient.cancelQueries({
+
+            queryKey: context.queryKey,
+
+            exact: true
+
+        });
+
+
+        if (getToken() !== context.token) return;
+
+
+        queryClient.setQueryData(
+
+            context.queryKey,
+
+            data
+
+        );
+
+
+        await queryClient.invalidateQueries({
+
+            queryKey: context.queryKey,
+
+            exact: true
+
+        });
 
     };
 
@@ -117,11 +173,13 @@ export const useCart = () => {
 
         mutationFn: (data: AddCartItemRequest) => {
 
-            ensureReady();
+            captureSession();
 
             return cartService.add(data);
 
         },
+
+        onMutate: captureSession,
 
         onSuccess: syncCart
 
@@ -137,7 +195,7 @@ export const useCart = () => {
             quantity
         }: UpdateCartItem) => {
 
-            ensureReady();
+            captureSession();
 
             return cartService.update(
                 nftId,
@@ -146,6 +204,8 @@ export const useCart = () => {
             );
 
         },
+
+        onMutate: captureSession,
 
         onSuccess: syncCart
 
@@ -160,7 +220,7 @@ export const useCart = () => {
             editionId
         }: CartItemIdentifier) => {
 
-            ensureReady();
+            captureSession();
 
             return cartService.remove(
                 nftId,
@@ -168,6 +228,8 @@ export const useCart = () => {
             );
 
         },
+
+        onMutate: captureSession,
 
         onSuccess: syncCart
 
@@ -179,11 +241,13 @@ export const useCart = () => {
 
         mutationFn: (code: string) => {
 
-            ensureReady();
+            captureSession();
 
             return cartService.applyCoupon({ code });
 
         },
+
+        onMutate: captureSession,
 
         onSuccess: syncCart
 
@@ -195,11 +259,13 @@ export const useCart = () => {
 
         mutationFn: () => {
 
-            ensureReady();
+            captureSession();
 
             return cartService.removeCoupon();
 
         },
+
+        onMutate: captureSession,
 
         onSuccess: syncCart
 
@@ -211,11 +277,13 @@ export const useCart = () => {
 
         mutationFn: () => {
 
-            ensureReady();
+            captureSession();
 
             return cartService.quote();
 
         },
+
+        onMutate: captureSession,
 
         onSuccess: syncCart
 
@@ -226,11 +294,17 @@ export const useCart = () => {
 
         cart,
 
-        items: isReady ? cart.data?.items ?? [] : [],
+        items: isReady
+            ? cart.data?.items ?? []
+            : [],
 
-        summary: isReady ? cart.data?.summary : undefined,
+        summary: isReady
+            ? cart.data?.summary
+            : undefined,
 
-        coupon: isReady ? cart.data?.coupon ?? null : null,
+        coupon: isReady
+            ? cart.data?.coupon ?? null
+            : null,
 
         totalQuantity: isReady
             ? cart.data?.totalQuantity ?? 0
@@ -238,9 +312,12 @@ export const useCart = () => {
 
         isReady,
 
-        isLoading: !isReady || cart.isPending,
+        isLoading:
+            !session.isError &&
+            (!isReady || cart.isPending),
 
-        isError: cart.isError,
+        isError:
+            session.isError || cart.isError,
 
         isUpdating:
             addItem.isPending ||

@@ -65,3 +65,32 @@ export const resetUsers = (): void => {
         JSON.stringify(usersFixture)
     );
 };
+
+export const updateUserPassword = async (
+    userId: string,
+    newPassword: string
+): Promise<boolean> => {
+
+    const passwordHash = await bcrypt.hash(
+        newPassword,
+        10
+    );
+
+    const users = getUsers();
+
+    const user = users.find(
+        user => user.id === userId
+    );
+
+    if (!user) return false;
+
+    user.passwordHash = passwordHash;
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(users)
+    );
+
+    return true;
+
+};

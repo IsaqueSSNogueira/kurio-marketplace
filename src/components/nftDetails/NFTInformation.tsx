@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
-import { Heart } from "lucide-react";
 import Decimal from "decimal.js";
 
 import { EditionSelector } from "./EditionSelector";
 import { QuantitySelector } from "./QuantitySelector";
+
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 
 import { useCart } from "@/hooks/useCart";
 import { getAuthError } from "@/services/authError";
@@ -43,20 +44,14 @@ export const NFTInformation = ({
         edition => edition.id === selectedId
     );
 
-
-    // Estoque real da edição
     const stock = edition?.availableQuantity ?? 0;
 
-
-    // Quantidade desta edição presente no carrinho
     const quantityInCart = items.find(
         item =>
             item.nftId === nft.id &&
             item.editionId === selectedId
     )?.quantity ?? 0;
 
-
-    // Quantidade que ainda pode ser adicionada
     const availableQuantity = Math.max(
         0,
         stock - quantityInCart
@@ -81,7 +76,6 @@ export const NFTInformation = ({
         .times(currentQuantity)
         .toFixed();
 
-
     const handleEditionChange = (id: string) => {
 
         setSelectedId(id);
@@ -91,7 +85,6 @@ export const NFTInformation = ({
 
     };
 
-
     const handleQuantityChange = (value: number) => {
 
         setQuantity(value);
@@ -99,7 +92,6 @@ export const NFTInformation = ({
         setSuccess("");
 
     };
-
 
     const handleBuy = async () => {
 
@@ -140,8 +132,8 @@ export const NFTInformation = ({
 
     };
 
-
     return (
+
         <div className="min-w-0 space-y-4 text-[#F5F0EC]">
 
             <h1 className="text-2xl font-bold lg:text-3xl">
@@ -177,10 +169,7 @@ export const NFTInformation = ({
                     onChange={handleEditionChange}
                 />
 
-                <div className="
-                    flex flex-wrap items-center
-                    justify-between gap-4
-                ">
+                <div className="flex flex-wrap items-center justify-between gap-4">
 
                     <fieldset
                         disabled={
@@ -199,7 +188,7 @@ export const NFTInformation = ({
 
                     </fieldset>
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
 
                         <button
                             type="button"
@@ -215,6 +204,7 @@ export const NFTInformation = ({
                                 disabled:opacity-50
                             "
                         >
+
                             {addItem.isPending
                                 ? "ADICIONANDO..."
                                 : availableQuantity === 0
@@ -223,37 +213,19 @@ export const NFTInformation = ({
                                         : "LIMITE ATINGIDO"
                                     : "COMPRAR"
                             }
+
                         </button>
 
-                        <button
-                            type="button"
-                            disabled
-                            title="Favoritos ainda indisponíveis"
-                            className="
-                                flex items-center gap-2
-                                rounded-md border
-                                border-[#D88B4C] px-3
-                                text-xs text-[#D88B4C]
-                                disabled:cursor-not-allowed
-                                disabled:opacity-50
-                            "
-                        >
-                            <Heart
-                                size={17}
-                                aria-hidden="true"
-                            />
-
-                            Favoritar
-                        </button>
+                        <FavoriteButton
+                            nftId={nft.id}
+                            className="!rounded-md border border-[#D88B4C]"
+                        />
 
                     </div>
 
                 </div>
 
             </fieldset>
-
-
-            {/* Disponibilidade */}
 
             <div
                 role="status"
@@ -271,6 +243,7 @@ export const NFTInformation = ({
                 ) : (
 
                     <>
+
                         <p>
                             {stock === 0
                                 ? "Edição esgotada"
@@ -287,6 +260,7 @@ export const NFTInformation = ({
                             </p>
 
                         )}
+
                     </>
 
                 )}
@@ -301,11 +275,7 @@ export const NFTInformation = ({
 
                 <p
                     role="alert"
-                    className="
-                        rounded border border-red-400/30
-                        bg-red-400/10 p-3
-                        text-xs text-red-300
-                    "
+                    className="rounded border border-red-400/30 bg-red-400/10 p-3 text-xs text-red-300"
                 >
                     {error}
                 </p>
@@ -316,20 +286,14 @@ export const NFTInformation = ({
 
                 <p
                     role="status"
-                    className="
-                        rounded border border-green-400/30
-                        bg-green-400/10 p-3
-                        text-xs text-green-300
-                    "
+                    className="rounded border border-green-400/30 bg-green-400/10 p-3 text-xs text-green-300"
                 >
                     {success}
                 </p>
 
             )}
 
-            <div className="
-                space-y-3 text-sm text-[#C7AA8B]
-            ">
+            <div className="space-y-3 text-sm text-[#C7AA8B]">
 
                 <p>ID do token: #{nft.id}</p>
 
@@ -342,6 +306,7 @@ export const NFTInformation = ({
             </div>
 
         </div>
+
     );
 
 };

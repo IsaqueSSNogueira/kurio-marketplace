@@ -12,7 +12,7 @@ export const usersFixture: MockUser[] = [
     },
     {
         id: "user-002",
-        username: "Juliana",
+        username: "Morgan",
         email: "morgan@example.com",
         passwordHash
     }
