@@ -35,7 +35,7 @@ O marketplace conta com 39 NFTs distribuídos entre nove categorias e três rede
 
 O catálogo permite explorar coleções, realizar buscas, combinar filtros, ordenar resultados e navegar entre páginas.
 
-<img src="./src/assets/readme-img/tela-inicial-2(1).png" width="100%" alt="Catálogo e filtros">
+<img src="./src/assets/readme-img/tela-inicial-2.png" width="100%" alt="Catálogo e filtros">
 
 <img src="./src/assets/readme-img/tela-inicial-3(1).png" width="100%" alt="Catálogo e paginação">
 
