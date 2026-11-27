@@ -138,7 +138,7 @@ export const HeaderActions = ({
                     <a
                         id="header-auth-action"
                         href="/profile"
-                        className={actionClass}
+                        className={actionClass} 
                     >
 
                         <UserRound size={16} />
