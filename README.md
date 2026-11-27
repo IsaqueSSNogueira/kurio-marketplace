@@ -487,5 +487,5 @@ Desafio técnico de Front-end Júnior — **Jungle Gaming**
 Desenvolvido por [Isaque Nogueira](https://github.com/IsaqueSSNogueira).
 
 React · TypeScript · Front-end Development
-
+ 
 </div>
