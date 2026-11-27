@@ -15,7 +15,7 @@ Marketplace de NFTs desenvolvido para um desafio técnico de desenvolvimento Fro
 
 <br>
 
-<img src="./src/assets/readme-img/tela-inicial-1(1).png" width="100%" alt="Página inicial do marketplace Kurio">
+<img src="./src/assets/readme-img/tela-inicial-1.png" width="100%" alt="Página inicial do marketplace Kurio">
 
 </div>
 
@@ -37,30 +37,30 @@ O catálogo permite explorar coleções, realizar buscas, combinar filtros, orde
 
 <img src="./src/assets/readme-img/tela-inicial-2.png" width="100%" alt="Catálogo e filtros">
 
-<img src="./src/assets/readme-img/tela-inicial-3(1).png" width="100%" alt="Catálogo e paginação">
+<img src="./src/assets/readme-img/tela-inicial-3.png" width="100%" alt="Catálogo e paginação">
 
 ### Detalhes dos NFTs
 
 Cada NFT possui uma página dedicada, com informações do colecionável, preço, seleção de edição, quantidade disponível e ações de compra e favoritos.
 
 <div align="center">
-  <img src="./src/assets/readme-img/detalhes-nft-1(1).png" width="49%" alt="Golden Beat">
-  <img src="./src/assets/readme-img/detalhes-nft-2(1).png" width="49%" alt="Violet Nomad">
+  <img src="./src/assets/readme-img/detalhes-nft-1.png" width="49%" alt="Golden Beat">
+  <img src="./src/assets/readme-img/detalhes-nft-2.png" width="49%" alt="Violet Nomad">
 </div>
 
 ### Carrinho de compras
 
 Gerenciamento de quantidades, remoção de itens, aplicação de cupons e cálculo dos valores da operação.
 
-<img src="./src/assets/readme-img/carrinho-nft(1).png" width="100%" alt="Carrinho de compras">
+<img src="./src/assets/readme-img/carrinho-nft.png" width="100%" alt="Carrinho de compras">
 
 ### Checkout e confirmação
 
 O fluxo de pagamento contempla a identificação do colecionador, seleção de carteira compatível, revisão da cotação e confirmação simulada da transação.
 
-<img src="./src/assets/readme-img/checkout(1).png" width="100%" alt="Checkout">
+<img src="./src/assets/readme-img/checkout.png" width="100%" alt="Checkout">
 
-<img src="./src/assets/readme-img/pagamento(4).png" width="100%" alt="Confirmação da compra">
+<img src="./src/assets/readme-img/pagamento.png" width="100%" alt="Confirmação da compra">
 
 ### Experiência mobile
 
@@ -75,9 +75,9 @@ A interface foi adaptada para dispositivos móveis, considerando navegação, di
     <th>Confirmação</th>
   </tr>
   <tr>
-    <td><img src="./src/assets/readme-img/mobile-inicio(1).png" width="260" alt="Início mobile"></td>
-    <td><img src="./src/assets/readme-img/mobile-carrinho(1).png" width="260" alt="Carrinho mobile"></td>
-    <td><img src="./src/assets/readme-img/mobile-pagamento(1).png" width="260" alt="Confirmação mobile"></td>
+    <td><img src="./src/assets/readme-img/mobile-inicio.png" width="260" alt="Início mobile"></td>
+    <td><img src="./src/assets/readme-img/mobile-carrinho.png" width="260" alt="Carrinho mobile"></td>
+    <td><img src="./src/assets/readme-img/mobile-pagamento.png" width="260" alt="Confirmação mobile"></td>
   </tr>
 </table>
 
