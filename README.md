@@ -35,6 +35,14 @@ Todas as operações financeiras e integrações com blockchain são simuladas.
 - Atualizações de preço e disponibilidade em tempo real.
 - Interfaces adaptadas para desktop e mobile.
 
+### Variáveis de ambiente
+
+A inicialização do MSW ocorre automaticamente, tanto no
+desenvolvimento quanto no build de produção.
+
+Não são necessárias credenciais de serviços externos ou
+chaves privadas para executar a simulação.
+
 ## Executando localmente
 
 ### Pré-requisitos
@@ -217,6 +225,20 @@ A configuração contempla três medições para cada combinação de página e 
 - Detalhes do NFT mobile.
 
 Os relatórios são armazenados em `reports/lighthouse`.
+
+### Resultados — medianas
+
+| Página | Perfil | Performance | Accessibility | Best Practices | SEO |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Home | Desktop | 98 | 100 | 96 | 83 |
+| Detalhes | Desktop | 99 | 100 | 96 | 83 |
+| Home | Mobile | 74 | 94 | 96 | 83 |
+| Detalhes | Mobile | 75 | 100 | 96 | 83 |
+
+Foram realizadas 12 auditorias, com relatórios
+HTML e JSON versionados no repositório.
+
+[Consultar análise completa e métricas](./reports/lighthouse/SUMMARY.md).
 
 ## Arquitetura
 
