@@ -7,6 +7,7 @@ import {
 
 import {
     getLoginButton,
+    getProfileLink,
     loginUser,
     logoutUser
 } from "./helpers/auth";
@@ -65,10 +66,7 @@ test("mantém a sessão após recarregar", async ({ page }) => {
     await waitForMockEnvironment(page);
 
     await expect(
-        page.getByRole("button", {
-            name: "Sair da conta",
-            exact: true
-        })
+        getProfileLink(page)
     ).toBeVisible();
 
 });
@@ -123,10 +121,7 @@ test("permite cadastrar uma nova conta", async ({ page }) => {
     await expect(dialog).toBeHidden();
 
     await expect(
-        page.getByRole("button", {
-            name: "Sair da conta",
-            exact: true
-        })
+        getProfileLink(page)
     ).toBeVisible();
 
 });

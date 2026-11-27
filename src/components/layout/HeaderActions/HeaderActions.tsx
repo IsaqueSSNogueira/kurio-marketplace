@@ -49,7 +49,7 @@ export const HeaderActions = ({
     return (
         <div className="
             relative flex min-w-0 items-center
-            justify-end gap-3 sm:gap-5
+            justify-end gap-4 sm:gap-5
         ">
 
             {/* Pesquisa */}
@@ -65,7 +65,6 @@ export const HeaderActions = ({
             >
                 <Search size={22} strokeWidth={2} />
             </Link>
-
 
             {/* Carrinho */}
             <Link
@@ -89,7 +88,7 @@ export const HeaderActions = ({
                 />
 
                 <span className="
-                    absolute -right-3 -top-2
+                    absolute -right-2 -top-2
                     flex min-h-4 min-w-4
                     items-center justify-center
                     rounded-full bg-[#E99A4B]
@@ -105,7 +104,6 @@ export const HeaderActions = ({
                 </span>
 
             </Link>
-
 
             {/* Sessão */}
             {isLoading ? (
@@ -135,10 +133,11 @@ export const HeaderActions = ({
                 <div className="flex items-center gap-2">
 
                     {/* Perfil */}
-                    <a
+                    <Link
                         id="header-auth-action"
-                        href="/profile"
-                        className={actionClass} 
+                        to="/profile"
+                        aria-label="Meu perfil"
+                        className={actionClass}
                     >
 
                         <UserRound size={16} />
@@ -149,19 +148,20 @@ export const HeaderActions = ({
                             {user.username}
                         </span>
 
-                    </a>
+                    </Link>
 
-
-                    {/* Logout */}
+                    {/* Logout desktop */}
                     <button
                         type="button"
                         aria-label="Sair da conta"
                         disabled={logout.isPending}
                         onClick={() => logout.mutate()}
                         className="
-                            cursor-pointer text-[#F5F0EC]
+                            hidden cursor-pointer
+                            text-[#F5F0EC]
                             hover:text-[#E99A4B]
                             disabled:opacity-50
+                            lg:block
                         "
                     >
                         <LogOut size={19} />
@@ -171,7 +171,6 @@ export const HeaderActions = ({
 
             ) : (
 
-                /* Login */
                 <button
                     id="header-auth-action"
                     type="button"
@@ -187,16 +186,15 @@ export const HeaderActions = ({
 
             )}
 
-
-            {/* Erro de logout */}
             {logout.isError && (
 
                 <p
                     role="alert"
                     className="
                         absolute right-0 top-full z-20 mt-3
-                        w-52 rounded bg-[#251711]
+                        hidden w-52 rounded bg-[#251711]
                         p-3 text-xs text-red-300
+                        lg:block
                     "
                 >
                     {getAuthError(logout.error)}

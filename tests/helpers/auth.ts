@@ -9,6 +9,15 @@ export const getLoginButton = (page: Page) => {
 
 };
 
+export const getProfileLink = (page: Page) => {
+
+    return page.getByRole("link", {
+        name: "Meu perfil",
+        exact: true
+    });
+
+};
+
 export const loginUser = async (
     page: Page,
     email = "alex@example.com",
@@ -33,24 +42,32 @@ export const loginUser = async (
 
     await expect(dialog).toBeHidden();
 
-    await expect(
-        page.getByRole("button", {
-            name: "Sair da conta",
-            exact: true
-        })
-    ).toBeVisible();
+    await expect(getProfileLink(page)).toBeVisible();
 
 };
 
 export const logoutUser = async (page: Page) => {
 
-    await page.getByRole("button", {
+    await getProfileLink(page).click();
+
+    await expect(page).toHaveURL(
+        url => url.pathname === "/profile"
+    );
+
+    const accountMenu = page.getByRole("navigation", {
+        name: "Minha conta",
+        exact: true
+    });
+
+    await accountMenu.getByRole("button", {
         name: "Sair da conta",
         exact: true
     }).click();
 
-    await expect(
-        getLoginButton(page)
-    ).toBeVisible();
+    await expect(page).toHaveURL(
+        url => url.pathname === "/"
+    );
+
+    await expect(getLoginButton(page)).toBeVisible();
 
 };

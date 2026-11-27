@@ -513,7 +513,11 @@ export const ProfilePage = () => (
 
     <AccountLayout active="profile">
 
-        <ProfileContent />
+        <div className="space-y-10">
+
+            <ProfileContent />
+
+        </div>
 
     </AccountLayout>
 
