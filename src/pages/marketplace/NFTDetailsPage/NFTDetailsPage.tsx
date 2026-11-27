@@ -160,7 +160,7 @@ export const NFTDetailsPage = () => {
                         ">
 
                             <NFTGallery
-                                key={nft.id}
+                                key={`gallery-${nft.id}`}
                                 name={nft.name}
                                 images={[
                                     nft.image,
@@ -171,7 +171,7 @@ export const NFTDetailsPage = () => {
                             />
 
                             <NFTInformation
-                                key={nft.id}
+                                key={`information-${nft.id}`}
                                 nft={nft}
                             />
 

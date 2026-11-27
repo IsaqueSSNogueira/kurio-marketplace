@@ -22,6 +22,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useProfile";
 import { useWallets } from "@/hooks/useWallets";
 import { useOrders } from "@/hooks/useOrders";
+import { useCart } from "@/hooks/useCart";
+import { hasCheckoutChanged } from "@/utils/checkoutValidation";
 
 import { getAuthError } from "@/services/authError";
 
@@ -45,6 +47,11 @@ export const CheckoutPage = () => {
     const { profile } = useProfile();
 
     const navigate = useNavigate();
+
+    const {
+        cart,
+        isReady: isCartReady
+    } = useCart();
 
     const {
         wallets,
@@ -92,6 +99,21 @@ export const CheckoutPage = () => {
 
     const requestQuote = quote.mutateAsync;
 
+    const isQuoteStale = Boolean(
+
+        user &&
+        checkoutQuote &&
+        checkoutQuote.userId === user.id &&
+        isCartReady &&
+        cart.data &&
+        hasCheckoutChanged(checkoutQuote, cart.data)
+    
+    );
+    
+    const isCartVerified =
+        isCartReady &&
+        cart.isSuccess &&
+        !cart.isFetching;
 
     // Redirecionar após confirmação do pedido
     useEffect(() => {
@@ -353,6 +375,8 @@ export const CheckoutPage = () => {
             !user ||
             !checkoutQuote ||
             !selectedWallet ||
+            isQuoteStale ||
+            !isCartVerified ||
             checkoutQuote.userId !== user.id ||
             !compatibleWallets.some(
                 wallet => wallet.id === selectedWallet
@@ -474,17 +498,23 @@ export const CheckoutPage = () => {
 
     const canPurchase =
 
-        Boolean(checkoutQuote) &&
+    Boolean(checkoutQuote) &&
 
-        checkoutQuote?.userId === user?.id &&
+    checkoutQuote?.userId === user?.id &&
 
-        compatibleWallets.some(
-            wallet => wallet.id === selectedWallet
-        ) &&
+    compatibleWallets.some(
+        wallet => wallet.id === selectedWallet
+    ) &&
 
-        !isPurchasing &&
+    isCartVerified &&
 
-        !hasAttempt;
+    !isQuoteStale &&
+
+    !isPurchasing &&
+
+    !quote.isPending &&
+
+    !hasAttempt;
 
 
     return (
@@ -742,7 +772,47 @@ export const CheckoutPage = () => {
 
                     )}
 
+                {user &&
+                    !orderId &&
+                    !hasAttempt &&
+                    !isPurchasing &&
+                    isQuoteStale && (
 
+                        <div
+                            role="alert"
+                            className="
+                                mb-6 rounded-lg border border-[#D88B4C]/40
+                                bg-[#D88B4C]/10 p-4
+                                text-sm text-[#D88B4C]
+                            "
+                        >
+
+                            <p className="mb-2 font-bold">
+                                Sua cotação foi alterada
+                            </p>
+
+                            <p className="mb-4">
+                                O preço ou a disponibilidade dos NFTs mudou.
+                                Atualize sua cotação antes de confirmar a compra.
+                            </p>
+
+                            <button
+                                type="button"
+                                disabled={quote.isPending}
+                                onClick={() => void refreshQuote()}
+                                className="
+                                    cursor-pointer rounded-md
+                                    bg-[#D88B4C] px-4 py-2
+                                    font-bold text-[#17100C]
+                                    disabled:opacity-50
+                                "
+                            >
+                                Atualizar cotação
+                            </button>
+
+                        </div>
+
+                    )}
                 {/* Formulário de pagamento */}
 
                 {user &&

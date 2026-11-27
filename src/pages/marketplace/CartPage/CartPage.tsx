@@ -11,16 +11,19 @@ import { CartRecommendations } from "@/components/cart/CartRecommendations";
 
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
+import { useCartChanges } from "@/hooks/useCartChanges";
 
+import { getToken } from "@/services/token";
 import { getAuthError } from "@/services/authError";
+
 
 export const CartPage = () => {
 
     const [isAuthOpen, setIsAuthOpen] = useState(false);
     const [error, setError] = useState("");
-    const [notice, setNotice] = useState("");
 
     const navigate = useNavigate();
+
     const { user } = useAuth();
 
     const {
@@ -28,6 +31,7 @@ export const CartPage = () => {
         items,
         summary,
         coupon,
+        isReady,
         isLoading,
         isError,
         isUpdating,
@@ -38,11 +42,42 @@ export const CartPage = () => {
         quote
     } = useCart();
 
-    const isBusy = isUpdating || quote.isPending;
+
+    // Monitoramento de alterações de preço e estoque
+    const {
+        notice: realtimeNotice,
+        dismissNotice
+    } = useCartChanges(
+
+        items,
+
+        user ? `${user.id}:${getToken()}` : "guest",
+
+        isReady &&
+        cart.isSuccess &&
+        !isLoading &&
+        !isError
+
+    );
+
+
+    const isBusy =
+        isUpdating ||
+        quote.isPending;
+
 
     const hasUnavailableItems = items.some(
         item => !item.isAvailable
     );
+
+
+    const canCheckout =
+        isReady &&
+        cart.isSuccess &&
+        !cart.isFetching &&
+        !isBusy &&
+        !hasUnavailableItems &&
+        items.length > 0;
 
 
     // Centraliza o tratamento das operações do carrinho
@@ -50,8 +85,9 @@ export const CartPage = () => {
         action: () => Promise<unknown>
     ) => {
 
+        if (isBusy || !isReady) return;
+
         setError("");
-        setNotice("");
 
         try {
 
@@ -66,13 +102,12 @@ export const CartPage = () => {
     };
 
 
+    // Atualizar quantidade
     const handleQuantityChange = (
         nftId: string,
         editionId: string,
         quantity: number
     ) => {
-
-        if (isBusy) return;
 
         void executeAction(() =>
             updateItem.mutateAsync({
@@ -85,12 +120,11 @@ export const CartPage = () => {
     };
 
 
+    // Remover item
     const handleRemove = (
         nftId: string,
         editionId: string
     ) => {
-
-        if (isBusy) return;
 
         void executeAction(() =>
             removeItem.mutateAsync({
@@ -102,37 +136,42 @@ export const CartPage = () => {
     };
 
 
+    // Avançar para pagamento
     const handleCheckout = async () => {
 
+        if (!canCheckout) return;
+
         setError("");
-        setNotice("");
-    
+
         if (!user) {
-    
+
             setIsAuthOpen(true);
-    
+
             return;
-    
+
         }
-    
+
         try {
-    
+
             await quote.mutateAsync();
-    
+
+            dismissNotice();
+
             await navigate({
                 to: "/checkout"
             });
-    
+
         } catch (error) {
-    
+
             setError(getAuthError(error));
-    
+
         }
-    
+
     };
 
 
     return (
+
         <div className="
             min-h-screen w-full bg-[#120D0A]
             px-4 py-2 font-mono text-[#F5F0EC]
@@ -142,7 +181,9 @@ export const CartPage = () => {
             {/* Header desktop */}
             <div className="hidden md:block">
 
-                <Header onLogin={() => setIsAuthOpen(true)} />
+                <Header
+                    onLogin={() => setIsAuthOpen(true)}
+                />
 
             </div>
 
@@ -185,7 +226,10 @@ export const CartPage = () => {
                     "
                 >
 
-                    <Link to="/" className="hover:text-[#D88B4C]">
+                    <Link
+                        to="/"
+                        className="hover:text-[#D88B4C]"
+                    >
                         Início
                     </Link>
 
@@ -201,16 +245,19 @@ export const CartPage = () => {
 
                     <span>/</span>
 
-                    <span aria-current="page">Carrinho</span>
+                    <span aria-current="page">
+                        Carrinho
+                    </span>
 
                 </nav>
+
 
                 <h1 className="sr-only hidden md:block">
                     Carrinho de NFTs
                 </h1>
 
 
-                {/* Feedback */}
+                {/* Erros das operações */}
                 {error && (
 
                     <p
@@ -225,19 +272,52 @@ export const CartPage = () => {
 
                 )}
 
-                {notice && (
 
-                    <p
-                        role="status"
-                        className="
-                            mb-5 rounded border border-[#D88B4C]/30
-                            p-3 text-sm text-[#D88B4C]
-                        "
-                    >
-                        {notice}
-                    </p>
+                {/* Alterações recebidas em tempo real */}
+                {realtimeNotice && isReady && items.length > 0 && (
+
+                    <div className="
+                        mb-5 flex flex-wrap
+                        items-center justify-between gap-4
+                        rounded border border-[#D88B4C]/40
+                        bg-[#D88B4C]/10 p-4
+                        text-sm text-[#D88B4C]
+                    ">
+
+                        <p role="status">
+                            {realtimeNotice}
+                        </p>
+
+                        <button
+                            type="button"
+                            onClick={dismissNotice}
+                            className="
+                                cursor-pointer underline
+                                hover:text-[#F5F0EC]
+                            "
+                        >
+                            Entendi
+                        </button>
+
+                    </div>
 
                 )}
+
+
+                {/* Sincronização em segundo plano */}
+                {isReady &&
+                    cart.isFetching &&
+                    !isLoading &&
+                    !isError && (
+
+                        <p
+                            role="status"
+                            className="mb-4 text-xs text-[#C7AA8B]"
+                        >
+                            Atualizando carrinho...
+                        </p>
+
+                    )}
 
 
                 {/* Estados do carrinho */}
@@ -262,7 +342,7 @@ export const CartPage = () => {
 
                     </div>
 
-                ) : isLoading ? (
+                ) : isLoading || !isReady ? (
 
                     <div
                         role="status"
@@ -342,6 +422,7 @@ export const CartPage = () => {
 
                         <div className="min-w-0">
 
+                            {/* Disponibilidade dos itens */}
                             {hasUnavailableItems && (
 
                                 <p
@@ -367,12 +448,15 @@ export const CartPage = () => {
 
                         </div>
 
+
+                        {/* Resumo do pedido */}
                         <CartSummary
                             summary={summary}
                             coupon={coupon}
                             disabled={isBusy}
-                            canCheckout={!hasUnavailableItems}
+                            canCheckout={canCheckout}
                             isCheckingOut={quote.isPending}
+
                             onApplyCoupon={code => {
 
                                 void executeAction(() =>
@@ -380,6 +464,7 @@ export const CartPage = () => {
                                 );
 
                             }}
+
                             onRemoveCoupon={() => {
 
                                 void executeAction(() =>
@@ -387,6 +472,7 @@ export const CartPage = () => {
                                 );
 
                             }}
+
                             onCheckout={handleCheckout}
                         />
 
@@ -395,6 +481,7 @@ export const CartPage = () => {
                 ) : null}
 
 
+                {/* Recomendações */}
                 <CartRecommendations />
 
             </main>
@@ -406,6 +493,7 @@ export const CartPage = () => {
             />
 
         </div>
+
     );
 
 };

@@ -36,6 +36,10 @@ import {
     processOrder
 } from "@/mocks/utils/payment.utils";
 
+import {
+    scheduleOrderProcessing
+} from "@/mocks/utils/paymentScheduler";
+
 import type {
     Order,
     CreateOrderRequest
@@ -52,6 +56,22 @@ const errorResponse = (
         { message },
         { status }
     );
+
+};
+
+
+// Processar ou recuperar pedido pendente
+const resolveOrder = (order: Order): Order => {
+
+    const current = processOrder(order);
+
+    if (current.status === "pending") {
+
+        scheduleOrderProcessing(current);
+
+    }
+
+    return current;
 
 };
 
@@ -77,9 +97,10 @@ const validateOrderRequest = (
         typeof data.collector.email !== "string" ||
         typeof data.collector.observation !== "string"
     ) {
-        return false;
-    }
 
+        return false;
+
+    }
 
     return (
 
@@ -116,9 +137,7 @@ export const orderHandlers = [
                 getCart(userId)
             );
 
-
             const error = validateCheckoutCart(cart);
-
 
             if (error) {
 
@@ -128,7 +147,6 @@ export const orderHandlers = [
 
 
             const quote = createCheckoutQuote(userId);
-
 
             return HttpResponse.json(
                 quote,
@@ -164,6 +182,7 @@ export const orderHandlers = [
 
             if (
                 !idempotencyKey ||
+                !idempotencyKey.trim() ||
                 idempotencyKey.length > 128
             ) {
 
@@ -211,9 +230,8 @@ export const orderHandlers = [
 
                 }
 
-
                 return HttpResponse.json(
-                    processOrder(existingOrder)
+                    resolveOrder(existingOrder)
                 );
 
             }
@@ -221,8 +239,10 @@ export const orderHandlers = [
 
             // Recuperar pedidos pendentes
             getUserOrders(userId)
+
                 .filter(order => order.status === "pending")
-                .forEach(processOrder);
+
+                .forEach(resolveOrder);
 
 
             // Não permitir compras simultâneas
@@ -375,7 +395,12 @@ export const orderHandlers = [
             };
 
 
+            // Persistir antes de iniciar o processamento
             saveOrder(order);
+
+
+            // Processar pagamento de forma independente
+            scheduleOrderProcessing(order);
 
 
             return HttpResponse.json(
@@ -401,7 +426,7 @@ export const orderHandlers = [
 
             const orders = getUserOrders(userId)
 
-                .map(processOrder)
+                .map(resolveOrder)
 
                 .sort(
                     (a, b) =>
@@ -444,7 +469,7 @@ export const orderHandlers = [
 
 
             return HttpResponse.json(
-                processOrder(order)
+                resolveOrder(order)
             );
 
         }

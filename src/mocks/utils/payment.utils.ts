@@ -13,12 +13,39 @@ import {
     saveOrder
 } from "@/mocks/db/orders";
 
+import {
+    emitNFTUpdated,
+    emitOrderUpdated
+} from "@/mocks/realtime/events";
+
 import type { Order } from "@/types/order.types";
 
 import Decimal from "decimal.js";
 
 
 const PAYMENT_DURATION = 2000;
+
+
+// Notificar alteração do pedido
+const notifyOrder = (order: Order) => {
+
+    emitOrderUpdated({
+
+        eventId: `order:${order.id}:${order.updatedAt}`,
+
+        orderId: order.id,
+
+        userId: order.userId,
+
+        status: order.status,
+
+        version: new Date(order.updatedAt).getTime(),
+
+        occurredAt: order.updatedAt
+
+    });
+
+};
 
 
 // Recusar pagamento
@@ -40,6 +67,8 @@ const refuseOrder = (
     };
 
     saveOrder(updatedOrder);
+
+    notifyOrder(updatedOrder);
 
     return updatedOrder;
 
@@ -89,6 +118,8 @@ export const processOrder = (
 
 
     const nfts = getNFTs();
+
+    const updatedNFTIds = new Set<string>();
 
 
     // Validar estoque e preço antes de confirmar
@@ -152,6 +183,8 @@ export const processOrder = (
 
         nft.version += 1;
 
+        updatedNFTIds.add(nft.id);
+
     }
 
 
@@ -207,11 +240,37 @@ export const processOrder = (
     };
 
 
+    // Persistir alterações antes de emitir eventos
     saveNFTs(nfts);
 
     saveCart(currentOrder.userId, cart);
 
     saveOrder(confirmedOrder);
+
+
+    // Notificar alterações de estoque
+    for (const nft of nfts) {
+
+        if (!updatedNFTIds.has(nft.id)) continue;
+
+
+        emitNFTUpdated({
+
+            eventId: `nft:${nft.id}:${nft.version}`,
+
+            nftId: nft.id,
+
+            version: nft.version,
+
+            occurredAt: now
+
+        });
+
+    }
+
+
+    // Notificar confirmação do pedido
+    notifyOrder(confirmedOrder);
 
 
     return confirmedOrder;

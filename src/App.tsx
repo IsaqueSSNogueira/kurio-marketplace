@@ -1,9 +1,19 @@
 import { RouterProvider } from "@tanstack/react-router";
+
+import { RealtimeProvider } from "@/components/realtime/RealtimeProvider";
+
 import { router } from "./router";
+
 
 function App() {
 
-    return <RouterProvider router={router} />;
+    return (
+
+        <RealtimeProvider>
+            <RouterProvider router={router} />
+        </RealtimeProvider>
+
+    );
 
 }
 
