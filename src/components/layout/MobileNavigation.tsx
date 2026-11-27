@@ -4,7 +4,7 @@ import {
     ShoppingCart,
     UserRound,
     ScanLine,
-    LogOut
+    RefreshCw
 } from "lucide-react";
 
 import {
@@ -14,7 +14,6 @@ import {
 
 import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
-import { getAuthError } from "@/services/authError";
 
 type MobileNavigationProps = {
     onLogin: () => void;
@@ -29,8 +28,7 @@ export const MobileNavigation = ({
     const {
         user,
         isLoading,
-        session,
-        logout
+        session
     } = useAuth();
 
     const {
@@ -40,7 +38,7 @@ export const MobileNavigation = ({
 
     const actionClass = (active: boolean) => `
 
-        relative flex min-h-11 min-w-11
+        relative flex h-11 w-11
         cursor-pointer items-center
         justify-center rounded-xl
         focus-visible:outline-2
@@ -59,27 +57,17 @@ export const MobileNavigation = ({
                 fixed inset-x-0 bottom-0 z-40
                 rounded-t-[28px]
                 bg-[#251711]
-                px-4 pt-6
-                pb-[max(18px,env(safe-area-inset-bottom))]
+                px-4 pt-3
+                pb-[max(14px,env(safe-area-inset-bottom))]
                 shadow-[0_-8px_30px_rgba(0,0,0,0.2)]
                 lg:hidden
             "
         >
 
-            {logout.isError && (
-
-                <p
-                    role="alert"
-                    className="mb-3 text-center text-xs text-red-300"
-                >
-                    {getAuthError(logout.error)}
-                </p>
-
-            )}
-
             <div className="
-                grid grid-cols-[1fr_1fr_1.2fr_1fr_1fr]
-                items-center justify-items-center gap-1
+                grid grid-cols-5
+                items-center justify-items-center
+                gap-1
             ">
 
                 <Link
@@ -87,7 +75,7 @@ export const MobileNavigation = ({
                     aria-label="Início"
                     className={actionClass(pathname === "/")}
                 >
-                    <House size={21} />
+                    <House size={22} />
                 </Link>
 
                 <Link
@@ -103,7 +91,7 @@ export const MobileNavigation = ({
                     hash="catalog"
                     aria-label="Explorar NFTs"
                     className="
-                        -mt-12 flex h-[62px] w-[62px]
+                        -mt-7 flex h-14 w-14
                         items-center justify-center
                         rounded-full
                         bg-gradient-to-br
@@ -113,7 +101,7 @@ export const MobileNavigation = ({
                         focus-visible:outline-2
                     "
                 >
-                    <ScanLine size={29} strokeWidth={1.5} />
+                    <ScanLine size={28} strokeWidth={1.5} />
                 </Link>
 
                 <Link
@@ -126,7 +114,7 @@ export const MobileNavigation = ({
                     className={actionClass(pathname === "/cart")}
                 >
 
-                    <ShoppingCart size={21} />
+                    <ShoppingCart size={22} />
 
                     {isReady && totalQuantity > 0 && (
 
@@ -147,7 +135,15 @@ export const MobileNavigation = ({
 
                 {isLoading ? (
 
-                    <span role="status" className="text-[#C7AA8B]">
+                    <span
+                        role="status"
+                        aria-label="Carregando sessão"
+                        className="
+                            flex h-11 w-11
+                            items-center justify-center
+                            text-[#C7AA8B]
+                        "
+                    >
                         ...
                     </span>
 
@@ -155,42 +151,23 @@ export const MobileNavigation = ({
 
                     <button
                         type="button"
+                        aria-label="Tentar carregar sessão novamente"
                         onClick={() => void session.refetch()}
-                        className="text-xs text-[#D88B4C]"
+                        className={actionClass(false)}
                     >
-                        Tentar novamente
+                        <RefreshCw size={20} />
                     </button>
 
                 ) : user ? (
 
-                    <div className="flex flex-col items-center">
-
-                        <Link
-                            id="mobile-auth-action"
-                            to="/profile"
-                            aria-label="Meu perfil"
-                            className={actionClass(pathname === "/profile")}
-                        >
-                            <UserRound size={22} />
-                        </Link>
-
-                        <button
-                            type="button"
-                            aria-label="Sair da conta"
-                            disabled={logout.isPending}
-                            onClick={() => logout.mutate()}
-                            className="
-                                flex min-h-8 min-w-8
-                                cursor-pointer items-center
-                                justify-center
-                                text-[#C7AA8B]
-                                disabled:opacity-50
-                            "
-                        >
-                            <LogOut size={14} />
-                        </button>
-
-                    </div>
+                    <Link
+                        id="mobile-auth-action"
+                        to="/profile"
+                        aria-label="Meu perfil"
+                        className={actionClass(pathname === "/profile")}
+                    >
+                        <UserRound size={22} />
+                    </Link>
 
                 ) : (
 

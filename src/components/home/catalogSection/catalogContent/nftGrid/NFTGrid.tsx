@@ -39,7 +39,7 @@ export const NFTGrid = ({
             className="
                 grid grid-cols-2
                 items-start gap-x-4 gap-y-6
-                pb-8
+                pb-6
                 md:grid-cols-3 md:gap-x-6
                 md:gap-y-8 md:pb-0
             "
@@ -54,7 +54,7 @@ export const NFTGrid = ({
                         aria-hidden="true"
                         className="
                             motion-safe:animate-pulse
-                            max-md:even:translate-y-8
+                            max-md:even:translate-y-4
                         "
                     >
 
@@ -84,7 +84,7 @@ export const NFTGrid = ({
                         key={nft.id}
                         className="
                             min-w-0
-                            max-md:even:translate-y-8
+                            max-md:even:translate-y-4
                         "
                     >
 

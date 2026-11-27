@@ -105,7 +105,7 @@ export const CatalogToolbar = ({
             </div>
 
             <div className="
-                flex flex-wrap items-center
+                flex min-w-0 flex-wrap items-center
                 justify-between gap-3 lg:gap-4
             ">
 
@@ -113,9 +113,12 @@ export const CatalogToolbar = ({
                     role="group"
                     aria-label="Coleção de NFTs"
                     className="
-                        flex w-full items-center
-                        justify-between gap-1
+                        flex w-full min-w-0 items-center
+                        gap-3 overflow-x-auto
+                        [scrollbar-width:none]
+                        [&::-webkit-scrollbar]:hidden
                         lg:w-auto lg:gap-4
+                        lg:overflow-visible
                     "
                 >
 
@@ -135,16 +138,20 @@ export const CatalogToolbar = ({
                                     collection: collection.value
                                 })}
                                 className={`
+                                    flex-1 shrink-0
                                     cursor-pointer border-b-2
-                                    whitespace-nowrap pb-1
-                                    text-[clamp(10px,3.2vw,14px)]
+                                    whitespace-nowrap
+                                    py-3 text-center
+                                    text-[clamp(10px,2.8vw,12px)]
                                     transition-colors
                                     hover:text-[#E99A4B]
+                                    lg:flex-none lg:pt-0
                                     lg:pb-2 lg:text-xs
                                     ${active
-                                        ? "border-[#D88B4C] font-bold text-[#E99A4B]"
+                                        ? "border-[#D88B4C] text-[#E99A4B]"
                                         : "border-transparent text-[#F5F0EC]"
                                     }
+                                    ${active ? "lg:font-bold" : ""}
                                 `}
                             >
                                 {collection.label}
