@@ -1,263 +1,161 @@
 <div align="center">
 
-# KURIO
+# KURIO — NFT Marketplace
 
-### NFT Marketplace
+**Descubra, colecione e explore o futuro da arte digital.**
 
-Uma experiência de descoberta, gerenciamento e aquisição de colecionáveis digitais.
+Marketplace de NFTs desenvolvido para um desafio técnico de desenvolvimento Front-end.
 
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+[**Acessar aplicação**](https://kurio-marketplace-iota-neon.vercel.app/) · [Arquitetura](./ARCHITECTURE.md) · [Relatório Lighthouse](./reports/lighthouse/SUMMARY.md)
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![MSW](https://img.shields.io/badge/MSW-FF6A33?style=flat-square)
-![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socket.io&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square)
 
-[**Acessar aplicação**](https://kurio-marketplace-iota-neon.vercel.app/) · [Documentação técnica](./ARCHITECTURE.md) · [Auditoria Lighthouse](./reports/lighthouse/SUMMARY.md)
+<br>
 
-<br />
-
-<img src="./docs/images/home-desktop.png" alt="Página inicial do KURIO Marketplace" width="100%" />
-
-<br />
-
-| Colecionáveis | Categorias | Redes simuladas |
-| :---: | :---: | :---: |
-| **39 NFTs** | **9 categorias** | **3 redes** |
+<img src="./src/assets/readme-img/tela-inicial-1(1).png" width="100%" alt="Página inicial do marketplace Kurio">
 
 </div>
-
----
 
 ## Sobre o projeto
 
-O KURIO é um marketplace de NFTs desenvolvido como solução para um desafio técnico de desenvolvimento frontend.
+O KURIO simula uma plataforma de descoberta, gerenciamento e aquisição de colecionáveis digitais, contemplando a jornada do usuário desde a exploração do catálogo até a confirmação de uma compra.
 
-A aplicação simula uma plataforma de descoberta, gerenciamento e aquisição de colecionáveis digitais, abrangendo desde a exploração do catálogo até a confirmação de um pagamento.
-
-Além da implementação visual baseada no Figma, o projeto contempla comportamentos de uma aplicação real, como gerenciamento de sessão, persistência de dados, comunicação em tempo real, validação de operações, recuperação de falhas e prevenção de transações duplicadas.
+O projeto foi desenvolvido com foco na experiência do usuário, integração entre serviços, gerenciamento de estado, consistência das operações e tratamento de diferentes cenários de falha.
 
 Todas as operações financeiras e integrações com blockchain são simuladas.
 
-## Experiência de uso
+## Apresentação da aplicação
 
-### Exploração e descoberta
+### Exploração e catálogo
 
-O catálogo disponibiliza 39 colecionáveis com imagens individuais, organizados em categorias, redes e coleções.
+O marketplace conta com 39 NFTs distribuídos entre nove categorias e três redes simuladas: Ethereum, Polygon e Solana.
 
-A navegação permite pesquisar, filtrar, ordenar e explorar os produtos, preservando o contexto por meio dos parâmetros da URL.
+O catálogo permite explorar coleções, realizar buscas, combinar filtros, ordenar resultados e navegar entre páginas.
 
-<div align="center">
-  <img src="./docs/images/catalog-desktop.png" alt="Catálogo de NFTs com busca e filtros" width="100%" />
-</div>
+<img src="./src/assets/readme-img/tela-inicial-2(1).png" width="100%" alt="Catálogo e filtros">
 
-### Detalhes dos colecionáveis
+<img src="./src/assets/readme-img/tela-inicial-3(1).png" width="100%" alt="Catálogo e paginação">
 
-Cada NFT possui uma página dedicada com informações do produto, galeria, seleção de edição, disponibilidade, quantidade e ações de compra e favoritos.
+### Detalhes dos NFTs
 
-<div align="center">
-  <img src="./docs/images/detail-desktop.png" alt="Página de detalhes do Golden Beat" width="100%" />
-</div>
-
-### Experiência de compra
-
-O fluxo de compra contempla gerenciamento do carrinho, aplicação de cupons, revisão da cotação, seleção de carteira e acompanhamento do pagamento.
-
-<table>
-  <tr>
-    <td align="center">
-      <img src="./docs/images/cart-desktop.png" alt="Carrinho com cupom aplicado" width="100%" />
-      <sub><b>Carrinho</b></sub>
-    </td>
-    <td align="center">
-      <img src="./docs/images/checkout-desktop.png" alt="Checkout e seleção de carteira" width="100%" />
-      <sub><b>Checkout</b></sub>
-    </td>
-  </tr>
-</table>
-
-O pagamento confirmado gera um recibo com identificação da transação simulada, itens adquiridos, desconto, taxas e valor total.
+Cada NFT possui uma página dedicada, com informações do colecionável, preço, seleção de edição, quantidade disponível e ações de compra e favoritos.
 
 <div align="center">
-  <img src="./docs/images/confirmation-desktop.png" alt="Recibo de pagamento simulado" width="75%" />
+  <img src="./src/assets/readme-img/detalhes-nft-1(1).png" width="49%" alt="Golden Beat">
+  <img src="./src/assets/readme-img/detalhes-nft-2(1).png" width="49%" alt="Violet Nomad">
 </div>
+
+### Carrinho de compras
+
+Gerenciamento de quantidades, remoção de itens, aplicação de cupons e cálculo dos valores da operação.
+
+<img src="./src/assets/readme-img/carrinho-nft(1).png" width="100%" alt="Carrinho de compras">
+
+### Checkout e confirmação
+
+O fluxo de pagamento contempla a identificação do colecionador, seleção de carteira compatível, revisão da cotação e confirmação simulada da transação.
+
+<img src="./src/assets/readme-img/checkout(1).png" width="100%" alt="Checkout">
+
+<img src="./src/assets/readme-img/pagamento(4).png" width="100%" alt="Confirmação da compra">
 
 ### Experiência mobile
 
-A interface mobile foi adaptada para facilitar a navegação, exploração do catálogo e realização de compras em telas menores.
+A interface foi adaptada para dispositivos móveis, considerando navegação, disposição dos elementos, áreas interativas e continuidade dos fluxos de compra.
 
-A composição utiliza controles responsivos, navegação inferior, formulários adaptados e organização específica dos componentes de compra.
+<div align="center">
 
 <table>
   <tr>
-    <td align="center">
-      <img src="./docs/images/home-mobile.png" alt="Página inicial mobile" width="230" />
-    </td>
-    <td align="center">
-      <img src="./docs/images/cart-mobile.png" alt="Carrinho mobile" width="230" />
-    </td>
-    <td align="center">
-      <img src="./docs/images/confirmation-mobile.png" alt="Confirmação de pagamento mobile" width="230" />
-    </td>
+    <th>Início</th>
+    <th>Carrinho</th>
+    <th>Confirmação</th>
   </tr>
   <tr>
-    <td align="center"><b>Exploração</b></td>
-    <td align="center"><b>Carrinho</b></td>
-    <td align="center"><b>Confirmação</b></td>
+    <td><img src="./src/assets/readme-img/mobile-inicio(1).png" width="260" alt="Início mobile"></td>
+    <td><img src="./src/assets/readme-img/mobile-carrinho(1).png" width="260" alt="Carrinho mobile"></td>
+    <td><img src="./src/assets/readme-img/mobile-pagamento(1).png" width="260" alt="Confirmação mobile"></td>
   </tr>
 </table>
 
----
-
-## Estratégia de desenvolvimento
-
-O desenvolvimento foi organizado considerando a complexidade dos requisitos, o prazo disponível e a necessidade de incorporar novas tecnologias durante a implementação.
-
-Antes da construção da aplicação, foram realizadas a leitura do enunciado, a organização dos requisitos, a análise das telas de referência e o mapeamento dos principais fluxos.
-
-A estratégia adotada foi construir uma base funcional e evoluir progressivamente sua implementação técnica e visual.
-
-| Etapa | Objetivo |
-| --- | --- |
-| Planejamento | Compreender o escopo, identificar prioridades e mapear os fluxos. |
-| Estruturação | Definir componentes, rotas e responsabilidades. |
-| Mocking | Estabelecer contratos e simular o comportamento da API. |
-| Implementação | Construir os fluxos de autenticação, catálogo, conta e compra. |
-| Integração | Sincronizar o estado remoto e implementar comunicação em tempo real. |
-| Refinamento | Aprimorar a identidade visual, responsividade e experiência de uso. |
-| Validação | Executar testes automatizados e auditorias de qualidade. |
-| Entrega | Organizar a documentação e disponibilizar a aplicação publicamente. |
-
-O processo priorizou a funcionalidade dos fluxos principais, a consistência das operações e a separação das responsabilidades da aplicação.
-
-Ferramentas de inteligência artificial foram utilizadas como apoio à implementação, revisão, resolução de problemas e aprendizado das tecnologias envolvidas.
-
-## Funcionalidades
-
-### Catálogo
-
-- Catálogo com 39 NFTs e imagens individuais.
-- Busca, filtros, ordenação e paginação.
-- Persistência do contexto de navegação na URL.
-- Carrossel de destaques.
-- Visualização dos detalhes e edições dos NFTs.
-- Controle de disponibilidade.
-- Favoritos associados à conta do colecionador.
-
-### Autenticação e conta
-
-- Cadastro e autenticação.
-- Recuperação da sessão após recarregamento.
-- Tratamento de sessão expirada.
-- Logout e troca de usuário.
-- Gerenciamento de perfil.
-- Alteração de senha e avatar.
-- Cadastro e gerenciamento de carteiras.
-- Isolamento lógico dos dados entre contas.
-
-### Carrinho e checkout
-
-- Carrinho com persistência.
-- Incorporação dos itens do visitante após autenticação.
-- Alteração de quantidades e remoção de itens.
-- Aplicação e validação de cupons.
-- Cálculos monetários com precisão decimal.
-- Validação de disponibilidade e cotação.
-- Seleção de carteira compatível com a rede.
-- Pagamentos confirmados, pendentes e recusados.
-- Recuperação de pedidos após timeout.
-- Prevenção de pedidos duplicados por idempotência.
-- Recibo baseado no snapshot da transação.
-
-### Comunicação em tempo real
-
-- Atualizações de preço e disponibilidade.
-- Atualização do estado dos pedidos.
-- Invalidação e reconciliação de consultas REST.
-- Tratamento de eventos duplicados ou antigos.
-- Revalidação de dados após reconexão.
-
-### Interface
-
-- Layout adaptado para desktop e mobile.
-- Componentes reutilizáveis.
-- Estados de carregamento, erro e sucesso.
-- Feedback visual para operações assíncronas.
-- Imagens armazenadas localmente e otimizadas.
+</div>
 
 ## Tecnologias
 
 | Tecnologia | Responsabilidade |
 | --- | --- |
-| React | Construção da interface e componentes. |
-| TypeScript | Tipagem dos contratos e dados da aplicação. |
-| Vite | Ambiente de desenvolvimento e build. |
-| TanStack Router | Navegação e gerenciamento dos parâmetros da URL. |
-| TanStack Query | Estado remoto, cache, mutations e invalidação. |
-| Axios | Comunicação HTTP. |
-| Tailwind CSS | Estilização e responsividade. |
-| shadcn/ui | Componentes e primitivas de interface. |
-| MSW | Simulação das APIs REST e conexões WebSocket. |
-| Socket.IO | Comunicação em tempo real. |
-| Decimal.js | Precisão dos cálculos monetários. |
-| bcryptjs | Processamento de senhas no ambiente simulado. |
-| Lucide React | Iconografia. |
-| Playwright | Testes E2E e regressão visual. |
-| Lighthouse | Auditorias de qualidade. |
+| React | Construção da interface e componentes |
+| TypeScript | Tipagem e contratos de dados |
+| Vite | Ambiente de desenvolvimento e build |
+| TanStack Router | Navegação e gerenciamento de rotas |
+| TanStack Query | Estado assíncrono, cache e sincronização |
+| Axios | Comunicação com a API REST |
+| Tailwind CSS | Estilização e responsividade |
+| shadcn/ui | Componentes de interface |
+| MSW | Simulação de APIs e cenários de falha |
+| Socket.IO | Comunicação em tempo real |
+| Decimal.js | Precisão dos cálculos monetários |
+| Playwright | Testes funcionais e regressão visual |
+| Lighthouse | Auditorias de qualidade e performance |
 
-## Arquitetura
+## Funcionalidades
 
-A aplicação utiliza uma arquitetura orientada à separação de responsabilidades entre apresentação, estado remoto, comunicação, contratos e regras de negócio.
+### Descoberta
 
-```mermaid
-flowchart TD
-    A[Interface React] --> B[Hooks e TanStack Query]
-    B --> C[Serviços e Axios]
-    C --> D[API REST simulada pelo MSW]
-    D --> E[Handlers e regras de negócio]
-    E --> F[Persistência simulada]
-    E --> G[Eventos Socket.IO]
-    G --> H[Validação de identidade e versão]
-    H --> B
-```
+- Catálogo com 39 NFTs.
+- Busca, filtros, ordenação e paginação.
+- Persistência dos filtros na URL.
+- Visualização de detalhes e edições.
+- Favoritos associados à conta do colecionador.
 
-O REST representa a fonte de verdade dos dados.
+### Conta do colecionador
 
-Os eventos Socket.IO sinalizam alterações e provocam a invalidação das consultas relevantes, permitindo recuperar informações atualizadas por meio da API.
+- Cadastro e autenticação.
+- Gerenciamento e recuperação de sessão.
+- Edição de perfil.
+- Gerenciamento de carteiras.
+- Isolamento dos dados entre usuários.
 
-### Organização do projeto
+### Compra
 
-```text
-kurio-marketplace/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── hooks/
-│   ├── mocks/
-│   ├── pages/
-│   ├── services/
-│   ├── types/
-│   ├── App.tsx
-│   └── main.tsx
-├── docs/
-│   └── images/
-├── reports/
-│   └── lighthouse/
-├── tests/
-├── ARCHITECTURE.md
-├── README.md
-├── lighthouse.ps1
-├── package.json
-└── package-lock.json
-```
+- Carrinho com persistência.
+- Preservação dos itens do visitante após autenticação.
+- Aplicação e validação de cupons.
+- Validação de estoque, preço e disponibilidade.
+- Seleção de carteira compatível com a rede.
+- Pagamentos simulados.
+- Recuperação de pedidos.
+- Prevenção de pedidos duplicados por idempotência.
+- Confirmação com comprovante da operação.
 
-As decisões técnicas, estratégias de cache, contratos, gerenciamento de sessão, comunicação em tempo real e limitações estão detalhadas em:
+### Integração
 
-[**ARCHITECTURE.md**](./ARCHITECTURE.md)
+- APIs REST simuladas.
+- Atualizações de preço e disponibilidade em tempo real.
+- Sincronização entre REST e Socket.IO.
+- Atualização otimista de favoritos.
+- Tratamento de carregamento, erros e estados vazios.
 
----
+## Processo de desenvolvimento
+
+O desenvolvimento foi organizado a partir da análise dos requisitos do desafio, considerando as dependências entre funcionalidades e o prazo disponível para entrega.
+
+As etapas adotadas foram:
+
+1. Análise do enunciado e identificação dos requisitos.
+2. Mapeamento das telas, funcionalidades e fluxos.
+3. Definição de prioridades e dependências técnicas.
+4. Construção da estrutura inicial da aplicação.
+5. Implementação das APIs simuladas.
+6. Desenvolvimento dos fluxos funcionais.
+7. Integração dos recursos de comunicação em tempo real.
+8. Refinamento visual e adaptação para dispositivos móveis.
+9. Testes automatizados, auditorias e documentação.
+
+A estratégia adotada priorizou a construção de uma aplicação funcional, com atenção à integridade das operações e à experiência do usuário.
 
 ## Executando localmente
 
@@ -266,7 +164,6 @@ As decisões técnicas, estratégias de cache, contratos, gerenciamento de sess�
 - Node.js compatível com a versão do Vite utilizada.
 - npm.
 - Google Chrome para auditorias Lighthouse.
-- PowerShell para execução do script de auditoria disponibilizado.
 
 ### Instalação
 
@@ -294,7 +191,7 @@ A aplicação utiliza APIs simuladas pelo MSW, dispensando a instalação de um 
 
 A inicialização do MSW ocorre automaticamente, tanto no desenvolvimento quanto no build de produção.
 
-Não são necessárias credenciais de serviços externos, chaves privadas ou configuração adicional de variáveis de ambiente para executar a simulação.
+Não são necessárias credenciais de serviços externos, variáveis de ambiente ou chaves privadas para executar a simulação.
 
 ### Build de produção
 
@@ -302,12 +199,6 @@ Não são necessárias credenciais de serviços externos, chaves privadas ou con
 npm run build
 npm run preview
 ```
-
-### Aplicação publicada
-
-A aplicação está disponível publicamente na Vercel:
-
-[https://kurio-marketplace-iota-neon.vercel.app/](https://kurio-marketplace-iota-neon.vercel.app/)
 
 ## Credenciais de demonstração
 
@@ -318,30 +209,31 @@ A aplicação está disponível publicamente na Vercel:
 
 Também é possível cadastrar uma nova conta pela interface.
 
-### Carteiras de demonstração
+## Experimentando o fluxo de compra
 
-Para realizar compras, cadastre uma carteira compatível com a rede dos NFTs selecionados.
+1. Acesse a aplicação.
+2. Entre utilizando uma conta de demonstração.
+3. Escolha um NFT no catálogo.
+4. Selecione a edição e a quantidade.
+5. Adicione o NFT ao carrinho.
+6. Aplique um cupom, se desejar.
+7. Cadastre uma carteira fictícia compatível com a rede do NFT.
+8. Prossiga para o checkout.
+9. Confirme a compra.
+10. Consulte o comprovante da transação simulada.
 
-Exemplos de endereços destinados exclusivamente à simulação:
+Nenhuma carteira externa precisa ser conectada.
 
-| Rede | Endereço |
+### Cupons disponíveis
+
+| Cupom | Comportamento |
 | --- | --- |
-| Ethereum | `0x742d35Cc6634C0532925a3b844Bc454e4438f44e` |
-| Polygon | `0x742d35Cc6634C0532925a3b844Bc454e4438f44e` |
-| Solana | `7YttLkHDoNj9wyDur5DKpNxVqD4K6KTN7GMrYwQhqB2m` |
-
-Não é necessário possuir saldo, conectar uma carteira externa ou informar chaves privadas.
-
-### Cupons
-
-| Código | Comportamento |
-| --- | --- |
-| `KURIO10` | Desconto de 10%. |
-| `EXPIRED10` | Cupom expirado, utilizado para testar falhas. |
+| `KURIO10` | Desconto de 10% |
+| `EXPIRED10` | Cupom expirado para reprodução de falhas |
 
 ## Cenários simulados
 
-O ambiente de mocking permite simular diferentes condições de execução sem depender de serviços externos.
+O ambiente de mocking permite simular latência, falhas de requisição, expiração de sessão, recusa de pagamento e timeout durante a criação de pedidos.
 
 As operações abaixo devem ser executadas no console do navegador, com a aplicação aberta.
 
@@ -349,7 +241,7 @@ As operações abaixo devem ser executadas no console do navegador, com a aplica
 
 ```javascript
 await fetch("/api/mock/scenario")
-    .then(response => response.json());
+  .then(response => response.json());
 ```
 
 ### Simular latência
@@ -366,7 +258,7 @@ await fetch("/api/mock/scenario", {
 });
 ```
 
-### Simular falha de requisição
+### Simular falha na próxima requisição
 
 ```javascript
 await fetch("/api/mock/scenario", {
@@ -380,10 +272,6 @@ await fetch("/api/mock/scenario", {
 });
 ```
 
-A próxima requisição elegível poderá retornar uma falha HTTP 500.
-
-Consultas concorrentes podem consumir a falha configurada, portanto a ordem das requisições deve ser considerada durante a reprodução.
-
 ### Simular pagamento recusado
 
 ```javascript
@@ -394,24 +282,6 @@ await fetch("/api/mock/scenario", {
     },
     body: JSON.stringify({
         payment: "refused"
-    })
-});
-```
-
-Após configurar o cenário, realize uma tentativa de compra pelo checkout.
-
-O pagamento recusado preserva os itens do carrinho para uma nova tentativa.
-
-### Restaurar pagamento confirmado
-
-```javascript
-await fetch("/api/mock/scenario", {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-        payment: "confirmed"
     })
 });
 ```
@@ -430,10 +300,6 @@ await fetch("/api/mock/scenario", {
 });
 ```
 
-Esse cenário permite avaliar a recuperação de pedidos cuja criação ocorreu antes da interrupção da resposta.
-
-A estratégia de idempotência possibilita recuperar uma tentativa existente sem criar um segundo pedido para a mesma operação.
-
 ### Expirar sessão
 
 ```javascript
@@ -441,8 +307,6 @@ await fetch("/api/mock/session/expire", {
     method: "POST"
 });
 ```
-
-Execute uma operação autenticada para observar o tratamento da sessão expirada.
 
 ### Restaurar ambiente
 
@@ -454,13 +318,11 @@ await fetch("/api/mock/reset", {
 location.reload();
 ```
 
-O reset restaura o estado inicial do ambiente simulado.
-
-Essa operação remove as alterações realizadas durante a demonstração, incluindo dados simulados de contas, carrinhos e pedidos.
+O reset restaura os dados simulados, permitindo iniciar uma nova demonstração.
 
 ## Testes automatizados
 
-O projeto utiliza Playwright para validar comportamentos funcionais e realizar comparações visuais nos perfis desktop e mobile.
+Os testes foram desenvolvidos com Playwright, contemplando ambientes desktop e mobile.
 
 ### Instalação
 
@@ -474,58 +336,42 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-### Distribuição da suíte funcional
+### Resultados registrados
 
-| Área | Desktop | Mobile | Total |
-| --- | ---: | ---: | ---: |
-| Autenticação | 6 | 6 | 12 |
-| Carrinho | 8 | 8 | 16 |
-| Catálogo | 3 | 3 | 6 |
-| Checkout | 3 | 3 | 6 |
-| Idempotência | 3 | 3 | 6 |
-| Comunicação em tempo real | 3 | 3 | 6 |
-| **Total** | **26** | **26** | **52** |
+| Ambiente | Aprovados | Falhas |
+| --- | ---: | ---: |
+| Desktop | 26 | 0 |
+| Mobile | 26 | 0 |
+| **Total** | **52** | **0** |
 
-O relatório funcional de 27/11/2026 contempla 52 execuções, com duração total aproximada de 9 minutos.
+Os resultados correspondem à execução funcional completa registrada durante o desenvolvimento.
 
-Entre os comportamentos avaliados estão:
+A cobertura inclui:
 
-- Cadastro, login, logout e expiração de sessão.
-- Persistência e isolamento de carrinhos.
-- Aplicação e remoção de cupons.
-- Acesso direto aos detalhes de NFTs.
-- Tratamento de recursos inexistentes.
-- Compra com pagamento confirmado ou recusado.
-- Validação dos dados do checkout.
-- Prevenção de pedidos duplicados.
-- Recuperação de pagamentos após timeout.
-- Atualização de preços sem recarregar a página.
-- Bloqueio de compra quando a cotação é alterada.
+- Autenticação e persistência de sessão.
+- Catálogo e acesso direto aos recursos.
+- Gerenciamento e isolamento de carrinhos.
+- Aplicação de cupons.
+- Checkout e confirmação de pagamento.
+- Pagamentos recusados.
+- Idempotência e recuperação após timeout.
+- Atualizações em tempo real.
 
-A cobertura automatizada contempla os principais fluxos implementados, mas não representa a totalidade dos cenários possíveis.
+A cobertura automatizada não representa uma validação exaustiva de todos os cenários possíveis.
 
 ### Regressão visual
-
-As comparações visuais contemplam quatro páginas em dois perfis de tela:
-
-| Página | Desktop | Mobile |
-| --- | :---: | :---: |
-| Início | Sim | Sim |
-| Detalhes do NFT | Sim | Sim |
-| Carrinho | Sim | Sim |
-| Pagamento | Sim | Sim |
-
-Para executar:
 
 ```bash
 npm run test:visual
 ```
 
-Para atualizar as referências após alterações visuais intencionais:
+Para atualizar as referências visuais após alterações intencionais:
 
 ```bash
 npm run test:visual:update
 ```
+
+As referências visuais contemplam as páginas de início, detalhes, carrinho e checkout nos perfis desktop e mobile.
 
 ### Executar toda a suíte
 
@@ -539,34 +385,18 @@ npm test
 npm run test:report
 ```
 
-O relatório disponibiliza informações sobre as execuções e os artefatos associados a eventuais falhas.
-
 ## Qualidade de código
-
-### Verificação de tipos
 
 ```bash
 npm run typecheck
-```
-
-### Lint
-
-```bash
 npm run lint
 ```
 
 ## Auditoria Lighthouse
 
-As auditorias são realizadas utilizando o build otimizado da aplicação, com o ambiente de mocking ativo.
+As auditorias foram realizadas utilizando o build otimizado da aplicação, com o ambiente de mocking ativo.
 
-A configuração contempla três medições independentes para cada combinação de página e perfil:
-
-- Home desktop.
-- Home mobile.
-- Detalhes do NFT desktop.
-- Detalhes do NFT mobile.
-
-### Resultados de referência
+### Resultados registrados — medianas
 
 | Página | Perfil | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -575,28 +405,11 @@ A configuração contempla três medições independentes para cada combinação
 | Home | Mobile | 74 | 94 | 96 | 83 |
 | Detalhes | Mobile | 75 | 100 | 96 | 83 |
 
-Os resultados representam as medianas de três medições por combinação.
+Foram realizadas 12 auditorias, com 24 relatórios HTML e JSON versionados no repositório.
 
-Foram realizadas 12 auditorias, com relatórios HTML e JSON versionados no repositório.
+Os resultados representam as medições registradas durante o desenvolvimento. Alterações posteriores de interface e otimização de imagens podem modificar essas pontuações.
 
-Os valores apresentados correspondem à rodada de referência anterior aos refinamentos finais da interface e à compressão complementar dos assets.
-
-### Métricas de performance
-
-| Página | Perfil | LCP | CLS | TBT |
-| --- | --- | ---: | ---: | ---: |
-| Home | Desktop | 834.48 ms | 0.0006 | 104 ms |
-| Detalhes | Desktop | 801.53 ms | 0.0003 | 68 ms |
-| Home | Mobile | 3631.81 ms | 0.0000 | 663 ms |
-| Detalhes | Mobile | 3559.70 ms | 0.0860 | 584 ms |
-
-Os principais pontos de evolução identificados estão relacionados à performance mobile, ao custo de inicialização da aplicação e aos critérios de SEO.
-
-As limitações, justificativas, metodologia e oportunidades de otimização estão documentadas no relatório completo.
-
-[**Consultar análise completa e métricas**](./reports/lighthouse/SUMMARY.md)
-
-### Reproduzir auditorias
+### Reproduzindo as auditorias
 
 Inicie o preview do build otimizado:
 
@@ -611,49 +424,45 @@ Em outro terminal, no Windows:
 npm run audit
 ```
 
+A configuração contempla três medições para cada combinação:
+
+- Home desktop.
+- Home mobile.
+- Detalhes do NFT desktop.
+- Detalhes do NFT mobile.
+
 Os relatórios são armazenados em `reports/lighthouse`.
 
-## Comandos disponíveis
+[Consultar metodologia, métricas, análise e oportunidades de melhoria](./reports/lighthouse/SUMMARY.md).
 
-| Comando | Finalidade |
-| --- | --- |
-| `npm ci` | Instalar dependências a partir do lockfile. |
-| `npm run dev` | Iniciar desenvolvimento. |
-| `npm run dev:mock` | Iniciar desenvolvimento com mocks. |
-| `npm run build` | Gerar build de produção. |
-| `npm run preview` | Executar o build localmente. |
-| `npm run typecheck` | Verificar tipos TypeScript. |
-| `npm run lint` | Executar análise estática. |
-| `npm test` | Executar toda a suíte de testes. |
-| `npm run test:e2e` | Executar testes funcionais. |
-| `npm run test:visual` | Executar regressão visual. |
-| `npm run test:visual:update` | Atualizar referências visuais. |
-| `npm run test:report` | Abrir relatório HTML. |
-| `npm run audit` | Executar auditorias Lighthouse. |
+## Arquitetura e decisões técnicas
 
-## Limitações e oportunidades de evolução
+As decisões técnicas foram documentadas separadamente para facilitar a compreensão e manutenção do projeto.
 
-O projeto foi desenvolvido como uma demonstração técnica, considerando o escopo e o prazo do desafio.
+A documentação contempla:
 
-Entre as principais limitações e oportunidades estão:
+- Organização da aplicação.
+- Contratos REST e eventos.
+- Gerenciamento de sessão.
+- Estratégias de cache.
+- Persistência e sincronização do carrinho.
+- Atualizações otimistas.
+- Idempotência.
+- Reconciliação entre REST e Socket.IO.
+- Decisões de UX.
+- Limitações e oportunidades de evolução.
 
-- Ampliação da cobertura de testes automatizados.
-- Refinamento de acessibilidade e navegação por teclado.
-- Otimização adicional de performance mobile.
-- Melhoria dos metadados relacionados a SEO.
-- Ampliação da variedade de imagens internas das galerias.
-- Evolução da simulação para uma integração com backend real.
-- Refinamento de detalhes visuais em relação ao Figma.
+[Consultar documentação de arquitetura](./ARCHITECTURE.md).
 
-As decisões arquiteturais e suas respectivas limitações estão detalhadas em [ARCHITECTURE.md](./ARCHITECTURE.md).
+## Deploy
+
+A aplicação está disponibilizada publicamente através da Vercel, incluindo o ambiente de mocking necessário para a execução dos fluxos.
+
+**URL:** https://kurio-marketplace-iota-neon.vercel.app/
 
 ## Natureza da aplicação
 
-Este projeto é uma demonstração técnica.
-
-Não realiza transações financeiras reais, não se conecta a carteiras externas e não solicita credenciais reais.
-
-As informações financeiras, transações, carteiras e operações de blockchain são exclusivamente simuladas.
+Este projeto é uma demonstração técnica. Não realiza transações financeiras reais, não se conecta a carteiras externas e não solicita credenciais reais.
 
 ---
 
@@ -661,8 +470,8 @@ As informações financeiras, transações, carteiras e operações de blockchai
 
 **KURIO — NFT Marketplace**
 
-Desenvolvido por **Isaque Nogueira** como solução para o desafio técnico de desenvolvimento frontend da Jungle Gaming.
+Desenvolvido por [Isaque Nogueira](https://github.com/IsaqueSSNogueira).
 
-[GitHub](https://github.com/IsaqueSSNogueira) · [Aplicação](https://kurio-marketplace-iota-neon.vercel.app/) · [Arquitetura](./ARCHITECTURE.md)
+React · TypeScript · Front-end Development
 
 </div>
