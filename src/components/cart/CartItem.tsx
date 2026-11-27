@@ -11,10 +11,15 @@ type CartItemProps = {
 };
 
 const quantityButtonClass = `
-    flex h-6 w-6 cursor-pointer items-center
-    justify-center rounded-full bg-[#D88B4C]
-    text-[#17100C] hover:bg-[#E99A4B]
+    flex size-8 shrink-0 cursor-pointer
+    items-center justify-center rounded-full
+    bg-[#D88B4C] text-[#17100C]
+    transition-colors hover:bg-[#E99A4B]
+    focus-visible:outline-2
+    focus-visible:outline-offset-2
+    focus-visible:outline-[#D88B4C]
     disabled:cursor-not-allowed disabled:opacity-30
+    md:size-6
 `;
 
 export const CartItem = ({
@@ -26,45 +31,53 @@ export const CartItem = ({
 
     return (
         <article className="
-            grid grid-cols-[minmax(0,1fr)_auto]
-            items-center gap-3 overflow-hidden
-            rounded-xl bg-[#251711] p-3
+            grid min-w-0 grid-cols-[minmax(0,1fr)_auto]
+            items-center gap-x-3 gap-y-4
+            rounded-xl bg-[#251711] p-4
             md:grid-cols-[2.3fr_1fr_1fr_1fr_auto]
-            md:rounded-none md:p-0 md:pr-4
+            md:gap-3 md:rounded-none md:p-0 md:pr-4
         ">
 
             {/* NFT */}
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="
+                col-span-2 flex min-w-0
+                items-center gap-4
+                md:col-span-1 md:gap-3
+            ">
 
                 <Link
                     to="/nft/$nftId"
                     params={{ nftId: item.nftId }}
                     className="shrink-0"
                 >
+
                     {item.image && (
+
                         <img
                             src={item.image}
                             alt={item.name}
+                            width={96}
+                            height={96}
                             className="
-                                h-20 w-20 rounded-lg
-                                object-cover md:h-[70px]
-                                md:w-[70px] md:rounded-md
+                                size-24 rounded-lg object-cover
+                                md:size-[70px] md:rounded-md
                             "
                         />
+
                     )}
+
                 </Link>
 
-                <div className="min-w-0">
+                <div className="min-w-0 space-y-1">
 
                     <h3 className="
                         text-sm font-bold text-[#F5F0EC]
+                        wrap-break-word
                     ">
                         {item.name}
                     </h3>
 
-                    <p className="
-                        text-xs text-[#C7AA8B]
-                    ">
+                    <p className="text-xs text-[#C7AA8B]">
                         Edição: {item.editionName}
                     </p>
 
@@ -76,34 +89,47 @@ export const CartItem = ({
                     </p>
 
                     <p className="
-                        mt-2 font-bold text-[#D88B4C]
+                        pt-1 text-base font-bold
+                        text-[#D88B4C] wrap-break-word
                         md:hidden
                     ">
                         {item.subtotal} ETH
                     </p>
 
                     {!item.isAvailable && (
-                        <p className="mt-1 text-xs text-red-300">
+
+                        <p className="text-xs text-red-300">
                             Estoque insuficiente
                         </p>
+
                     )}
 
                 </div>
 
             </div>
 
-
             {/* Preço unitário */}
             <p className="
                 hidden text-sm font-semibold
-                text-[#C7AA8B] md:block
+                text-[#C7AA8B] wrap-break-word
+                md:block
             ">
                 {item.unitPrice} ETH
             </p>
 
-
             {/* Quantidade */}
-            <div className="flex items-center justify-center gap-2">
+            <div className="
+                flex min-w-0 items-center
+                justify-start gap-3
+                md:justify-center md:gap-2
+            ">
+
+                <span className="
+                    mr-1 text-xs text-[#C7AA8B]
+                    md:hidden
+                ">
+                    Edições
+                </span>
 
                 <button
                     type="button"
@@ -137,15 +163,14 @@ export const CartItem = ({
 
             </div>
 
-
             {/* Subtotal */}
             <p className="
                 hidden text-sm font-bold
-                text-[#D88B4C] md:block
+                text-[#D88B4C] wrap-break-word
+                md:block
             ">
                 {item.subtotal} ETH
             </p>
-
 
             {/* Remover */}
             <button
@@ -154,10 +179,17 @@ export const CartItem = ({
                 disabled={disabled}
                 onClick={onRemove}
                 className="
-                    col-start-2 cursor-pointer justify-self-end
-                    text-[#B18D72] hover:text-[#D88B4C]
+                    col-start-2 flex size-10
+                    cursor-pointer items-center
+                    justify-center justify-self-end
+                    rounded-lg text-[#B18D72]
+                    transition-colors
+                    hover:text-[#D88B4C]
+                    focus-visible:outline-2
+                    focus-visible:outline-[#D88B4C]
+                    disabled:cursor-not-allowed
                     disabled:opacity-50
-                    md:col-start-auto
+                    md:col-start-auto md:size-[19px]
                 "
             >
                 <Trash2 size={19} strokeWidth={1.5} />

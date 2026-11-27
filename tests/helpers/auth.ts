@@ -1,5 +1,13 @@
 import { expect, type Page } from "@playwright/test";
 
+export const getLoginButton = (page: Page) => {
+
+    return page.getByRole("button", {
+        name: "Entrar",
+        exact: true
+    });
+
+};
 
 export const loginUser = async (
     page: Page,
@@ -7,12 +15,11 @@ export const loginUser = async (
     password = "Teste123!"
 ) => {
 
-    await page.locator("#header-auth-action").click();
+    await getLoginButton(page).click();
 
     const dialog = page.getByRole("dialog");
 
     await expect(dialog).toBeVisible();
-
 
     await dialog.getByLabel("E-mail", {
         exact: true
@@ -22,30 +29,28 @@ export const loginUser = async (
         exact: true
     }).fill(password);
 
-
     await dialog.locator('button[type="submit"]').click();
-
 
     await expect(dialog).toBeHidden();
 
     await expect(
         page.getByRole("button", {
-            name: "Sair da conta"
+            name: "Sair da conta",
+            exact: true
         })
     ).toBeVisible();
 
 };
 
-
 export const logoutUser = async (page: Page) => {
 
     await page.getByRole("button", {
-        name: "Sair da conta"
+        name: "Sair da conta",
+        exact: true
     }).click();
 
-
     await expect(
-        page.locator("#header-auth-action")
-    ).toHaveText("Entrar");
+        getLoginButton(page)
+    ).toBeVisible();
 
 };

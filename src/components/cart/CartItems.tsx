@@ -26,7 +26,7 @@ export const CartItems = ({
     return (
         <section
             aria-label="Produtos do carrinho"
-            className="min-w-0"
+            className="w-full min-w-0"
         >
 
             <div className="
@@ -46,7 +46,7 @@ export const CartItems = ({
 
             </div>
 
-            <div className="space-y-4 md:space-y-3">
+            <div className="space-y-3">
 
                 {items.map(item => (
 

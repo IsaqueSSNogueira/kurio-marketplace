@@ -1,8 +1,4 @@
-import {
-    http,
-    HttpResponse,
-    delay
-} from "msw";
+import { http, HttpResponse, delay } from "msw";
 
 import { getCart } from "@/mocks/db/cart";
 import { getWallets } from "@/mocks/db/wallets";
@@ -39,6 +35,10 @@ import {
 import {
     scheduleOrderProcessing
 } from "@/mocks/utils/paymentScheduler";
+
+import {
+    consumeOrderTimeout
+} from "@/mocks/scenarios/scenarioState";
 
 import type {
     Order,
@@ -82,7 +82,9 @@ const validateOrderRequest = (
 ): body is CreateOrderRequest => {
 
     if (!body || typeof body !== "object") {
+
         return false;
+
     }
 
     const data = body as CreateOrderRequest;
@@ -229,6 +231,7 @@ export const orderHandlers = [
                     );
 
                 }
+
 
                 return HttpResponse.json(
                     resolveOrder(existingOrder)
@@ -399,8 +402,16 @@ export const orderHandlers = [
             saveOrder(order);
 
 
-            // Processar pagamento de forma independente
+            // Processar pagamento independentemente da resposta
             scheduleOrderProcessing(order);
+
+
+            // Simular timeout após criação do pedido
+            if (consumeOrderTimeout()) {
+
+                await delay(12000);
+
+            }
 
 
             return HttpResponse.json(

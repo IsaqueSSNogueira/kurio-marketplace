@@ -1,12 +1,10 @@
-
-
 import { useState } from "react";
 import { Link, useParams } from "@tanstack/react-router";
 import { isAxiosError } from "axios";
 
 import { useNFT } from "@/hooks/useNFTs";
 
-import { Header } from "@/components/layout/Header"
+import { Header } from "@/components/layout/Header";
 import { AuthModal } from "@/components/auth/AuthModal";
 
 import { NFTGallery } from "@/components/nftDetails/NFTGallery";
@@ -44,12 +42,17 @@ export const NFTDetailsPage = () => {
                 onLogin={() => setIsAuthOpen(true)}
             />
 
-            <main className="mx-auto max-w-[1440px] py-8">
+            <main className="
+                mx-auto w-full min-w-0 max-w-[1440px]
+                py-5 md:py-8
+            ">
 
-                {/* Breadcrumb */}
                 <nav
                     aria-label="Localização"
-                    className="mb-5 flex gap-2 text-sm"
+                    className="
+                        mb-5 flex flex-wrap items-center
+                        gap-2 text-xs sm:text-sm
+                    "
                 >
 
                     <Link
@@ -59,7 +62,7 @@ export const NFTDetailsPage = () => {
                         Início
                     </Link>
 
-                    <span>/</span>
+                    <span aria-hidden="true">/</span>
 
                     <Link
                         to="/"
@@ -78,23 +81,24 @@ export const NFTDetailsPage = () => {
                         role="status"
                         aria-label="Carregando NFT"
                         className="
-                            grid gap-8
+                            grid gap-6 lg:gap-8
                             lg:grid-cols-2
                             motion-safe:animate-pulse
                         "
                     >
 
                         <div className="
-                            aspect-square rounded-lg
+                            mx-auto aspect-square w-full
+                            max-w-[600px] rounded-lg
                             bg-[#38271E]
                         " />
 
-                        <div className="space-y-5">
+                        <div className="min-w-0 space-y-5">
 
                             <div className="h-8 w-3/4 rounded bg-[#38271E]" />
                             <div className="h-6 w-1/3 rounded bg-[#38271E]" />
                             <div className="h-24 rounded bg-[#38271E]" />
-                            <div className="h-10 w-2/3 rounded bg-[#38271E]" />
+                            <div className="h-12 w-full rounded bg-[#38271E]" />
 
                         </div>
 
@@ -111,15 +115,17 @@ export const NFTDetailsPage = () => {
                             flex min-h-[400px]
                             flex-col items-center
                             justify-center gap-5
-                            text-center
+                            px-4 text-center
                         "
                     >
 
-                        <h1 className="text-2xl font-bold">
+                        <h1 className="text-xl font-bold sm:text-2xl">
+
                             {notFound
                                 ? "NFT não encontrado"
                                 : "Não foi possível carregar o NFT"
                             }
+
                         </h1>
 
                         {!notFound && (
@@ -128,9 +134,10 @@ export const NFTDetailsPage = () => {
                                 type="button"
                                 onClick={() => void refetch()}
                                 className="
-                                    cursor-pointer rounded
+                                    min-h-11 cursor-pointer rounded
                                     bg-[#D88B4C] px-5 py-2
-                                    text-[#17100C]
+                                    font-bold text-[#17100C]
+                                    hover:bg-[#E99A4B]
                                 "
                             >
                                 Tentar novamente
@@ -152,12 +159,19 @@ export const NFTDetailsPage = () => {
                 {/* Conteúdo principal */}
                 {nft && !isError && (
 
-                    <div className="space-y-16 lg:space-y-24">
+                    <div className="
+                        min-w-0 space-y-12
+                        md:space-y-16 lg:space-y-24
+                    ">
 
-                        <section className="
-                            grid items-start gap-8
-                            lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]
-                        ">
+                        <section
+                            aria-label="Informações e compra do NFT"
+                            className="
+                                grid min-w-0 items-start
+                                gap-6 md:gap-8 lg:gap-10
+                                lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]
+                            "
+                        >
 
                             <NFTGallery
                                 key={`gallery-${nft.id}`}

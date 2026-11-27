@@ -4,7 +4,9 @@ import { Search } from "lucide-react";
 import {
     Dialog,
     DialogContent,
-    DialogTitle
+    DialogTitle,
+    DialogTrigger,
+    DialogDescription
 } from "../ui/dialog";
 
 type NFTGalleryProps = {
@@ -24,15 +26,24 @@ export const NFTGallery = ({
 
     return (
         <div className="
-            grid min-w-0 grid-cols-1 gap-4
-            sm:grid-cols-[80px_minmax(0,1fr)]
+            mx-auto grid w-full min-w-0
+            max-w-[650px] grid-cols-1 gap-3
+            sm:gap-4
+            lg:grid-cols-[64px_minmax(0,1fr)]
+            xl:grid-cols-[80px_minmax(0,1fr)]
         ">
 
             {/* Miniaturas */}
-            <div className="
-                order-last flex gap-3
-                sm:order-first sm:flex-col
-            ">
+            <div
+                role="group"
+                aria-label="Imagens da galeria"
+                className="
+                    order-last flex min-w-0 gap-3
+                    overflow-x-auto p-1
+                    lg:order-first lg:flex-col
+                    lg:overflow-visible
+                "
+            >
 
                 {images.map((image, index) => (
 
@@ -43,12 +54,17 @@ export const NFTGallery = ({
                         aria-pressed={activeIndex === index}
                         onClick={() => setActiveIndex(index)}
                         className={`
-                            aspect-square w-16 cursor-pointer
-                            overflow-hidden rounded-md
-                            border-2 sm:w-full
+                            aspect-square w-16 shrink-0
+                            cursor-pointer overflow-hidden
+                            rounded-md border-2
+                            transition-colors
+                            focus-visible:outline-2
+                            focus-visible:outline-offset-2
+                            focus-visible:outline-[#D88B4C]
+                            lg:w-full
                             ${activeIndex === index
                                 ? "border-[#D88B4C]"
-                                : "border-transparent"
+                                : "border-transparent hover:border-[#654532]"
                             }
                         `}
                     >
@@ -58,6 +74,7 @@ export const NFTGallery = ({
                             alt=""
                             width={80}
                             height={80}
+                            decoding="async"
                             className="h-full w-full object-cover"
                         />
 
@@ -69,8 +86,9 @@ export const NFTGallery = ({
 
             {/* Imagem principal */}
             <div className="
-                relative self-start rounded-md
-                bg-[#251711] p-3
+                relative min-w-0 self-start
+                rounded-lg bg-[#251711]
+                p-2 sm:p-3
             ">
 
                 <img
@@ -78,52 +96,71 @@ export const NFTGallery = ({
                     alt={name}
                     width={500}
                     height={500}
+                    fetchPriority="high"
                     className="
-                        aspect-square w-full
-                        rounded-xl object-cover
+                        block aspect-square w-full
+                        rounded-lg object-cover
+                        sm:rounded-xl
                     "
                 />
 
-                <button
-                    type="button"
-                    aria-label="Ampliar imagem"
-                    onClick={() => setIsZoomOpen(true)}
-                    className="
-                        absolute right-4 top-4
-                        cursor-pointer rounded-full
-                        bg-[#251711] p-2 text-[#F5F0EC]
-                        hover:text-[#D88B4C]
-                    "
+                <Dialog
+                    open={isZoomOpen}
+                    onOpenChange={setIsZoomOpen}
                 >
-                    <Search size={20} />
-                </button>
+
+                    <DialogTrigger asChild>
+
+                        <button
+                            type="button"
+                            aria-label="Ampliar imagem"
+                            className="
+                                absolute right-4 top-4
+                                flex size-11 cursor-pointer
+                                items-center justify-center
+                                rounded-full bg-[#251711]/90
+                                text-[#F5F0EC]
+                                hover:text-[#D88B4C]
+                                focus-visible:outline-2
+                                focus-visible:outline-[#D88B4C]
+                            "
+                        >
+                            <Search size={20} />
+                        </button>
+
+                    </DialogTrigger>
+
+                    <DialogContent className="
+                        w-[calc(100%-2rem)]
+                        !max-w-[750px]
+                        max-h-[90dvh] overflow-y-auto
+                        border-[#654532]
+                        bg-[#251711] p-4
+                        text-[#F5F0EC] sm:p-6
+                    ">
+
+                        <DialogTitle className="pr-8">
+                            {name}
+                        </DialogTitle>
+
+                        <DialogDescription className="sr-only">
+                            Visualização ampliada da imagem do NFT.
+                        </DialogDescription>
+
+                        <img
+                            src={activeImage}
+                            alt={name}
+                            className="
+                                max-h-[70dvh] w-full
+                                rounded-lg object-contain
+                            "
+                        />
+
+                    </DialogContent>
+
+                </Dialog>
 
             </div>
-
-            <Dialog
-                open={isZoomOpen}
-                onOpenChange={setIsZoomOpen}
-            >
-
-                <DialogContent className="
-                    !max-w-[750px] border-[#654532]
-                    bg-[#251711] text-[#F5F0EC]
-                ">
-
-                    <DialogTitle>{name}</DialogTitle>
-
-                    <img
-                        src={activeImage}
-                        alt={name}
-                        className="
-                            max-h-[75dvh] w-full
-                            rounded-lg object-contain
-                        "
-                    />
-
-                </DialogContent>
-
-            </Dialog>
 
         </div>
     );

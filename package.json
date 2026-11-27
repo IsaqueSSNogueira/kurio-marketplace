@@ -1,13 +1,21 @@
 {
-  "name": "marketplace-de-nfts",
+  "name": "kurio-marketplace",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:mock": "vite",
     "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "playwright test",
+    "test:e2e": "playwright test --grep-invert visual",
+    "test:visual": "playwright test visual.spec.ts",
+    "test:visual:update": "playwright test visual.spec.ts --update-snapshots",
+    "test:report": "playwright show-report",
+    "audit": "powershell -ExecutionPolicy Bypass -File lighthouse.ps1"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

@@ -6,7 +6,7 @@ import type {
     NFTFilters,
     NFTCollection,
     NFTSort
-} from "../../../../../types/nft.types";
+} from "@/types/nft.types";
 
 type CatalogToolbarProps = {
     filters: NFTFilters;
@@ -34,7 +34,9 @@ const SearchForm = ({
 
     const [search, setSearch] = useState(initialSearch);
 
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (
+        event: FormEvent<HTMLFormElement>
+    ) => {
 
         event.preventDefault();
         onSearch(search.trim());
@@ -56,7 +58,9 @@ const SearchForm = ({
                 aria-label="Pesquisar NFTs"
                 placeholder="Pesquisar NFTs..."
                 value={search}
-                onChange={event => setSearch(event.target.value)}
+                onChange={event =>
+                    setSearch(event.target.value)
+                }
                 className="
                     min-w-0 flex-1 bg-transparent py-3
                     text-sm text-[#F5F0EC]
@@ -86,25 +90,33 @@ export const CatalogToolbar = ({
 }: CatalogToolbarProps) => {
 
     return (
-        <div className="space-y-5 text-[#F5F0EC]">
+        <div className="space-y-3 text-[#F5F0EC] lg:space-y-5">
 
-            <SearchForm
-                key={filters.search ?? ""}
-                initialSearch={filters.search ?? ""}
-                onSearch={search => onChange({
-                    search: search || undefined
-                })}
-            />
+            <div className="hidden lg:block">
+
+                <SearchForm
+                    key={filters.search ?? ""}
+                    initialSearch={filters.search ?? ""}
+                    onSearch={search => onChange({
+                        search: search || undefined
+                    })}
+                />
+
+            </div>
 
             <div className="
                 flex flex-wrap items-center
-                justify-between gap-4
+                justify-between gap-3 lg:gap-4
             ">
 
                 <div
                     role="group"
                     aria-label="Coleção de NFTs"
-                    className="flex flex-wrap gap-4"
+                    className="
+                        flex w-full items-center
+                        justify-between gap-1
+                        lg:w-auto lg:gap-4
+                    "
                 >
 
                     {collections.map(collection => {
@@ -114,6 +126,7 @@ export const CatalogToolbar = ({
                             === collection.value;
 
                         return (
+
                             <button
                                 key={collection.value}
                                 type="button"
@@ -123,16 +136,20 @@ export const CatalogToolbar = ({
                                 })}
                                 className={`
                                     cursor-pointer border-b-2
-                                    pb-2 text-xs transition-colors
+                                    whitespace-nowrap pb-1
+                                    text-[clamp(10px,3.2vw,14px)]
+                                    transition-colors
                                     hover:text-[#E99A4B]
+                                    lg:pb-2 lg:text-xs
                                     ${active
-                                        ? "border-[#D88B4C] text-[#D88B4C]"
+                                        ? "border-[#D88B4C] font-bold text-[#E99A4B]"
                                         : "border-transparent text-[#F5F0EC]"
                                     }
                                 `}
                             >
                                 {collection.label}
                             </button>
+
                         );
 
                     })}
@@ -146,9 +163,13 @@ export const CatalogToolbar = ({
                         sort: event.target.value as NFTSort
                     })}
                     className="
-                        cursor-pointer rounded border
-                        border-[#654532] bg-[#251711]
-                        px-3 py-2 text-xs text-[#C7AA8B]
+                        ml-auto cursor-pointer rounded
+                        border border-[#654532]
+                        bg-[#251711]
+                        px-2 py-1.5 text-[11px]
+                        text-[#C7AA8B]
+                        lg:ml-0 lg:px-3 lg:py-2
+                        lg:text-xs
                     "
                 >
                     <option value="recent">Mais recentes</option>

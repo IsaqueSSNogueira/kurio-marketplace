@@ -6,6 +6,7 @@ import {
 } from "./helpers/mocks";
 
 import {
+    getLoginButton,
     loginUser,
     logoutUser
 } from "./helpers/auth";
@@ -31,10 +32,9 @@ test("permite entrar e sair da conta", async ({ page }) => {
 // Credenciais inválidas
 test("rejeita credenciais inválidas", async ({ page }) => {
 
-    await page.locator("#header-auth-action").click();
+    await getLoginButton(page).click();
 
     const dialog = page.getByRole("dialog");
-
 
     await dialog.getByLabel("E-mail", {
         exact: true
@@ -44,9 +44,7 @@ test("rejeita credenciais inválidas", async ({ page }) => {
         exact: true
     }).fill("SenhaIncorreta123");
 
-
     await dialog.locator('button[type="submit"]').click();
-
 
     await expect(
         dialog.getByRole("alert")
@@ -62,18 +60,15 @@ test("mantém a sessão após recarregar", async ({ page }) => {
 
     await loginUser(page);
 
-
     await page.reload();
 
     await waitForMockEnvironment(page);
 
-
     await expect(
-
         page.getByRole("button", {
-            name: "Sair da conta"
+            name: "Sair da conta",
+            exact: true
         })
-
     ).toBeVisible();
 
 });
@@ -82,16 +77,16 @@ test("mantém a sessão após recarregar", async ({ page }) => {
 // Criar conta
 test("permite cadastrar uma nova conta", async ({ page }) => {
 
-    await page.locator("#header-auth-action").click();
+    await getLoginButton(page).click();
 
     const dialog = page.getByRole("dialog");
 
+    await expect(dialog).toBeVisible();
 
-    await dialog.locator('button[aria-pressed]')
-        .filter({
-            hasText: "Criar conta"
-        }).click();
-
+    await dialog.getByRole("button", {
+        name: "Criar conta",
+        exact: true
+    }).click();
 
     await dialog.getByLabel("Nome de usuário")
         .fill("CollectorTest");
@@ -106,19 +101,14 @@ test("permite cadastrar uma nova conta", async ({ page }) => {
     await dialog.getByLabel("Confirmar senha")
         .fill("Teste123!");
 
-
     await dialog.locator('button[type="submit"]').click();
-
 
     // Cadastro concluído retorna ao formulário de login
     await expect(
-
         dialog.getByLabel("Senha", {
             exact: true
         })
-
     ).toBeVisible();
-
 
     await dialog.getByLabel("E-mail", {
         exact: true
@@ -128,18 +118,15 @@ test("permite cadastrar uma nova conta", async ({ page }) => {
         exact: true
     }).fill("Teste123!");
 
-
     await dialog.locator('button[type="submit"]').click();
-
 
     await expect(dialog).toBeHidden();
 
     await expect(
-
         page.getByRole("button", {
-            name: "Sair da conta"
+            name: "Sair da conta",
+            exact: true
         })
-
     ).toBeVisible();
 
 });
@@ -149,7 +136,6 @@ test("permite cadastrar uma nova conta", async ({ page }) => {
 test("encerra uma sessão expirada", async ({ page }) => {
 
     await loginUser(page);
-
 
     const status = await page.evaluate(async () => {
 
@@ -162,18 +148,15 @@ test("encerra uma sessão expirada", async ({ page }) => {
 
     });
 
-
     expect(status).toBe(200);
-
 
     await page.reload();
 
     await waitForMockEnvironment(page);
 
-
     await expect(
-        page.locator("#header-auth-action")
-    ).toHaveText("Entrar");
+        getLoginButton(page)
+    ).toBeVisible();
 
 });
 
@@ -182,7 +165,6 @@ test("encerra uma sessão expirada", async ({ page }) => {
 test("permite alternar entre usuários", async ({ page }) => {
 
     await loginUser(page, "alex@example.com");
-
 
     const firstUser = await page.evaluate(async () => {
 
@@ -200,11 +182,9 @@ test("permite alternar entre usuários", async ({ page }) => {
 
     });
 
-
     await logoutUser(page);
 
     await loginUser(page, "morgan@example.com");
-
 
     const secondUser = await page.evaluate(async () => {
 
@@ -221,7 +201,6 @@ test("permite alternar entre usuários", async ({ page }) => {
         return response.json();
 
     });
-
 
     expect(firstUser.user.email).toBe("alex@example.com");
 

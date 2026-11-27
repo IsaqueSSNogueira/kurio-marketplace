@@ -3,8 +3,8 @@ import { useSearch, useNavigate } from "@tanstack/react-router";
 import { CatalogSidebar } from "./catalogSidebar/CatalogSidebar";
 import { CatalogContent } from "./catalogContent/CatalogContent";
 
-import { useNFTs } from "../../../hooks/useNFTs";
-import type { NFTFilters } from "../../../types/nft.types";
+import { useNFTs } from "@/hooks/useNFTs";
+import type { NFTFilters } from "@/types/nft.types";
 
 export const CatalogSection = () => {
 
@@ -47,18 +47,22 @@ export const CatalogSection = () => {
             aria-label="Catálogo de NFTs"
             className="
                 grid grid-cols-1 items-start
-                gap-6 py-8
+                gap-4 py-3
                 lg:grid-cols-[270px_minmax(0,1fr)]
-                lg:gap-10
+                lg:gap-10 lg:py-8
             "
         >
 
-            <CatalogSidebar
-                filters={filters}
-                facets={query.data?.facets}
-                onChange={updateFilters}
-                onClear={clearFilters}
-            />
+            <div className="hidden lg:block">
+
+                <CatalogSidebar
+                    filters={filters}
+                    facets={query.data?.facets}
+                    onChange={updateFilters}
+                    onClear={clearFilters}
+                />
+
+            </div>
 
             <CatalogContent
                 filters={filters}

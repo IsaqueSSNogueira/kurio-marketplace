@@ -133,16 +133,29 @@ export const NFTInformation = ({
     };
 
     return (
+        <div className="
+            w-full min-w-0 space-y-5
+            text-[#F5F0EC] lg:space-y-4
+        ">
 
-        <div className="min-w-0 space-y-4 text-[#F5F0EC]">
+            <div className="space-y-2">
 
-            <h1 className="text-2xl font-bold lg:text-3xl">
-                {nft.name}
-            </h1>
+                <h1 className="
+                    text-2xl font-bold leading-tight
+                    wrap-break-word
+                    sm:text-3xl lg:text-3xl
+                ">
+                    {nft.name}
+                </h1>
 
-            <p className="text-xl font-bold text-[#D88B4C]">
-                {price} ETH
-            </p>
+                <p className="
+                    text-xl font-bold text-[#D88B4C]
+                    wrap-break-word sm:text-2xl
+                ">
+                    {price} ETH
+                </p>
+
+            </div>
 
             <div className="border-t border-[#38271E]" />
 
@@ -152,7 +165,10 @@ export const NFTInformation = ({
                     Sobre este NFT:
                 </h2>
 
-                <p className="text-sm leading-relaxed text-[#C7AA8B]">
+                <p className="
+                    text-sm leading-relaxed
+                    text-[#C7AA8B] wrap-break-word
+                ">
                     {nft.description}
                 </p>
 
@@ -160,8 +176,12 @@ export const NFTInformation = ({
 
             <fieldset
                 disabled={addItem.isPending}
-                className="min-w-0 space-y-4"
+                className="min-w-0 space-y-5"
             >
+
+                <legend className="sr-only">
+                    Opções de compra
+                </legend>
 
                 <EditionSelector
                     editions={nft.editions}
@@ -169,9 +189,14 @@ export const NFTInformation = ({
                     onChange={handleEditionChange}
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="
+                    flex min-w-0 flex-col gap-4
+                    sm:flex-row sm:flex-wrap
+                    sm:items-center sm:justify-between
+                ">
 
                     <fieldset
+                        className="min-w-0"
                         disabled={
                             availableQuantity === 0 ||
                             !isReady ||
@@ -179,6 +204,10 @@ export const NFTInformation = ({
                             isError
                         }
                     >
+
+                        <legend className="sr-only">
+                            Quantidade do NFT
+                        </legend>
 
                         <QuantitySelector
                             quantity={currentQuantity}
@@ -188,20 +217,29 @@ export const NFTInformation = ({
 
                     </fieldset>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="
+                        flex w-full min-w-0
+                        items-center gap-3
+                        sm:w-auto sm:flex-wrap
+                    ">
 
                         <button
                             type="button"
                             disabled={!canBuy}
                             onClick={handleBuy}
                             className="
-                                min-h-10 cursor-pointer
-                                rounded-md bg-[#D88B4C]
-                                px-7 text-sm font-bold
-                                text-[#17100C]
+                                min-h-12 min-w-0 flex-1
+                                cursor-pointer rounded-md
+                                bg-[#D88B4C] px-4 py-2
+                                text-sm font-bold text-[#17100C]
+                                transition-colors
                                 hover:bg-[#E99A4B]
+                                focus-visible:outline-2
+                                focus-visible:outline-offset-4
+                                focus-visible:outline-[#D88B4C]
                                 disabled:cursor-not-allowed
                                 disabled:opacity-50
+                                sm:min-h-10 sm:flex-none sm:px-7
                             "
                         >
 
@@ -218,7 +256,12 @@ export const NFTInformation = ({
 
                         <FavoriteButton
                             nftId={nft.id}
-                            className="!rounded-md border border-[#D88B4C]"
+                            className="
+                                !rounded-md shrink-0
+                                min-h-12 min-w-12
+                                border border-[#D88B4C]
+                                sm:min-h-10 sm:min-w-10
+                            "
                         />
 
                     </div>
@@ -267,7 +310,10 @@ export const NFTInformation = ({
 
             </div>
 
-            <p className="text-sm text-[#D88B4C]">
+            <p className="
+                text-sm font-bold text-[#D88B4C]
+                wrap-break-word
+            ">
                 Total: {total} ETH
             </p>
 
@@ -275,7 +321,11 @@ export const NFTInformation = ({
 
                 <p
                     role="alert"
-                    className="rounded border border-red-400/30 bg-red-400/10 p-3 text-xs text-red-300"
+                    className="
+                        rounded border border-red-400/30
+                        bg-red-400/10 p-3 text-xs text-red-300
+                        wrap-break-word
+                    "
                 >
                     {error}
                 </p>
@@ -286,14 +336,21 @@ export const NFTInformation = ({
 
                 <p
                     role="status"
-                    className="rounded border border-green-400/30 bg-green-400/10 p-3 text-xs text-green-300"
+                    className="
+                        rounded border border-green-400/30
+                        bg-green-400/10 p-3 text-xs text-green-300
+                    "
                 >
                     {success}
                 </p>
 
             )}
 
-            <div className="space-y-3 text-sm text-[#C7AA8B]">
+            <div className="
+                space-y-3 border-t border-[#38271E]
+                pt-4 text-sm text-[#C7AA8B]
+                wrap-break-word
+            ">
 
                 <p>ID do token: #{nft.id}</p>
 
@@ -306,7 +363,5 @@ export const NFTInformation = ({
             </div>
 
         </div>
-
     );
-
 };

@@ -41,7 +41,8 @@ export const CartSummary = ({
 
     return (
         <aside className="
-            rounded-[28px] bg-[#251711] p-6
+            w-full min-w-0 rounded-[24px]
+            bg-[#251711] p-5 sm:p-6
             lg:rounded-none lg:bg-transparent lg:p-0
         ">
 
@@ -53,23 +54,23 @@ export const CartSummary = ({
                 Resumo da carteira
             </h2>
 
-
             {/* Cupom */}
             <form
                 onSubmit={handleCoupon}
-                className="mb-5 space-y-2"
+                className="mb-6 space-y-3"
             >
 
                 <label
                     htmlFor="coupon-code"
-                    className="hidden text-xs font-semibold lg:block"
+                    className="sr-only lg:not-sr-only lg:block lg:text-xs lg:font-semibold"
                 >
                     Código promocional
                 </label>
 
                 <div className="
-                    flex overflow-hidden rounded-full
-                    border border-[#654532]
+                    flex min-w-0 overflow-hidden
+                    rounded-full border border-[#654532]
+                    focus-within:border-[#D88B4C]
                     lg:rounded-sm
                 ">
 
@@ -82,10 +83,11 @@ export const CartSummary = ({
                         onChange={event => setCode(event.target.value)}
                         placeholder="Digite o código promocional..."
                         className="
-                            min-w-0 flex-1 bg-transparent
-                            px-3 py-3 text-xs text-[#F5F0EC]
+                            min-h-11 min-w-0 flex-1
+                            bg-transparent px-3 py-3
+                            text-xs text-[#F5F0EC]
                             placeholder:text-[#B18D72]
-                            focus:outline-[#D88B4C]
+                            focus:outline-none
                         "
                     />
 
@@ -93,10 +95,16 @@ export const CartSummary = ({
                         type="submit"
                         disabled={disabled || !code.trim()}
                         className="
-                            cursor-pointer bg-[#D88B4C]
-                            px-4 text-sm font-bold text-[#17100C]
+                            shrink-0 cursor-pointer
+                            bg-[#D88B4C] px-4
+                            text-xs font-bold text-[#17100C]
                             hover:bg-[#E99A4B]
+                            focus-visible:outline-2
+                            focus-visible:-outline-offset-4
+                            focus-visible:outline-[#17100C]
+                            disabled:cursor-not-allowed
                             disabled:opacity-50
+                            sm:text-sm
                         "
                     >
                         Aplicar
@@ -107,7 +115,8 @@ export const CartSummary = ({
                 {coupon && (
 
                     <div className="
-                        flex items-center justify-between
+                        flex flex-wrap items-center
+                        justify-between gap-2
                         text-xs text-[#D88B4C]
                     ">
 
@@ -119,7 +128,10 @@ export const CartSummary = ({
                             type="button"
                             disabled={disabled}
                             onClick={onRemoveCoupon}
-                            className="cursor-pointer underline"
+                            className="
+                                cursor-pointer underline
+                                disabled:opacity-50
+                            "
                         >
                             Remover
                         </button>
@@ -130,15 +142,16 @@ export const CartSummary = ({
 
             </form>
 
-
             {/* Valores */}
-            <dl className="space-y-3 text-sm">
+            <dl className="space-y-4 text-sm lg:space-y-3">
 
                 <div className="flex justify-between gap-3">
 
-                    <dt>Subtotal</dt>
+                    <dt className="text-[#C7AA8B]">
+                        Subtotal
+                    </dt>
 
-                    <dd className="text-right">
+                    <dd className="text-right wrap-break-word">
                         {summary.subtotal} ETH
                     </dd>
 
@@ -146,9 +159,11 @@ export const CartSummary = ({
 
                 <div className="flex justify-between gap-3">
 
-                    <dt>Desconto do lançamento</dt>
+                    <dt className="text-[#C7AA8B]">
+                        Desconto do lançamento
+                    </dt>
 
-                    <dd className="text-right">
+                    <dd className="text-right wrap-break-word">
                         (-) {summary.discount}
                     </dd>
 
@@ -156,9 +171,11 @@ export const CartSummary = ({
 
                 <div className="flex justify-between gap-3">
 
-                    <dt>Taxa de rede</dt>
+                    <dt className="text-[#C7AA8B]">
+                        Taxa de rede
+                    </dt>
 
-                    <dd className="text-right">
+                    <dd className="text-right wrap-break-word">
 
                         {summary.networkFee} ETH
 
@@ -175,19 +192,23 @@ export const CartSummary = ({
 
                 <div className="
                     flex justify-between gap-3
-                    pt-3 text-base font-bold
+                    border-t border-[#654532]
+                    pt-4 text-base font-bold
+                    lg:border-0 lg:pt-3
                 ">
 
                     <dt>Total</dt>
 
-                    <dd className="text-right text-[#D88B4C]">
+                    <dd className="
+                        text-right text-[#D88B4C]
+                        wrap-break-word
+                    ">
                         {summary.total} ETH
                     </dd>
 
                 </div>
 
             </dl>
-
 
             {/* Checkout */}
             <button
@@ -202,7 +223,10 @@ export const CartSummary = ({
                     mt-7 min-h-14 w-full cursor-pointer
                     rounded-full bg-[#D88B4C] px-4
                     text-sm font-bold text-[#17100C]
-                    hover:bg-[#E99A4B]
+                    transition-colors hover:bg-[#E99A4B]
+                    focus-visible:outline-2
+                    focus-visible:outline-offset-4
+                    focus-visible:outline-[#D88B4C]
                     disabled:cursor-not-allowed
                     disabled:opacity-50
                     lg:min-h-10 lg:rounded-sm
@@ -218,8 +242,9 @@ export const CartSummary = ({
                 to="/"
                 hash="catalog"
                 className="
-                    mt-3 block text-center text-sm
+                    mt-4 block text-center text-sm
                     text-[#D88B4C] hover:underline
+                    lg:mt-3
                 "
             >
                 Continuar explorando
