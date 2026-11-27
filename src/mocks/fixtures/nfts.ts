@@ -4,9 +4,28 @@ import type {
     NFTNetwork
 } from "../../types/nft.types";
 
-import nft1 from "../../assets/nft/nft-1.png";
-import nft2 from "../../assets/nft/nft-2.png";
-import nft3 from "../../assets/nft/nft-3.png";
+const imageAssets = import.meta.glob<string>(
+    "../../assets/nft/nft-*.png",
+    {
+        eager: true,
+        import: "default"
+    }
+);
+
+const images = Array.from(
+    { length: 39 },
+    (_, index) => {
+
+        const path = `../../assets/nft/nft-${index + 1}.png`;
+        const image = imageAssets[path];
+
+        if (!image) {
+            throw new Error(`Imagem NFT não encontrada: ${path}`);
+        }
+
+        return image;
+    }
+);
 
 const categories: NFTCategory[] = [
     "digital-art",
@@ -26,18 +45,16 @@ const networks: NFTNetwork[] = [
     "solana"
 ];
 
-const images = [nft1, nft2, nft3];
-
 const baseNFTs = [
-    { name: "Emerald Ape #042", price: "1.19", image: nft1 },
-    { name: "Sage Nomad #009", price: "1.69", image: nft2 },
-    { name: "Neon Vessel #552", price: "1.99", image: nft3 },
-    { name: "Cosmic Bloom #118", price: "1.29", image: nft2 },
-    { name: "Violet Nomad #314", price: "1.39", image: nft2 },
-    { name: "Ivory Baron #088", price: "1.79", image: nft3 },
-    { name: "Golden Beat #207", price: "0.99", image: nft1 },
-    { name: "Golden Echo #156", price: "0.79", image: nft1 },
-    { name: "Golden Signal #160", price: "0.39", image: nft1 }
+    { name: "Emerald Ape #042", price: "1.19" },
+    { name: "Sage Nomad #009", price: "1.69" },
+    { name: "Neon Vessel #552", price: "1.99" },
+    { name: "Cosmic Bloom #118", price: "1.29" },
+    { name: "Violet Nomad #314", price: "1.39" },
+    { name: "Ivory Baron #088", price: "1.79" },
+    { name: "Golden Beat #207", price: "0.99" },
+    { name: "Golden Echo #156", price: "0.79" },
+    { name: "Golden Signal #160", price: "0.39" }
 ];
 
 const additionalNames = [
@@ -53,7 +70,7 @@ const additionalNames = [
 ];
 
 export const nftFixtures: NFT[] = Array.from(
-    { length: 36 },
+    { length: images.length },
     (_, index) => {
 
         const base = baseNFTs[index % baseNFTs.length];
@@ -73,9 +90,7 @@ export const nftFixtures: NFT[] = Array.from(
             description:
                 `${name} é uma obra digital exclusiva da coleção Kurio.`,
 
-            image: index < 9
-                ? base.image
-                : images[index % images.length],
+            image: images[index],
 
             category: categories[index % categories.length],
 

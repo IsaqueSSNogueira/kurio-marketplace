@@ -35,6 +35,15 @@ export const HeroSection = () => {
 
     const featuredNFT = featuredNFTs[activeIndex];
 
+    const nextNFT =
+        featuredNFTs[(activeIndex + 1) % featuredNFTs.length];
+
+    const handleNext = () => {
+        setActiveIndex(previous =>
+            (previous + 1) % featuredNFTs.length
+        );
+    };
+
     useEffect(() => {
 
         if (isPaused) return;
@@ -49,7 +58,7 @@ export const HeroSection = () => {
 
         return () => clearInterval(interval);
 
-    }, [isPaused]);
+    }, [isPaused, activeIndex]);
 
     return (
         <section
@@ -102,6 +111,8 @@ export const HeroSection = () => {
                 <FeaturedNFT
                     image={featuredNFT.image}
                     alt={featuredNFT.alt}
+                    nextImage={nextNFT.image}
+                    onNext={handleNext}
                 />
 
             </div>

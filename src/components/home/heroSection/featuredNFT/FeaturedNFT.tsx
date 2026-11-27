@@ -1,13 +1,15 @@
-import nft2 from "@/assets/nft/nft-2.png";
-
 type FeaturedNFTProps = {
     image: string;
     alt: string;
+    nextImage: string;
+    onNext: () => void;
 };
 
 export const FeaturedNFT = ({
     image,
-    alt
+    alt,
+    nextImage,
+    onNext
 }: FeaturedNFTProps) => {
 
     return (
@@ -28,19 +30,30 @@ export const FeaturedNFT = ({
                 "
             />
 
-            <img
-                src={nft2}
-                alt=""
-                aria-hidden="true"
-                width={80}
-                height={80}
+            <button
+                type="button"
+                aria-label="Exibir próximo NFT em destaque"
+                onClick={onNext}
                 className="
                     absolute -bottom-2 left-3
                     aspect-square w-[42%]
-                    rounded-2xl object-cover
+                    cursor-pointer rounded-2xl
+                    overflow-hidden
+                    focus-visible:outline-2
+                    focus-visible:outline-[#E99A4B]
                     md:hidden
                 "
-            />
+            >
+                <img
+                    src={nextImage}
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="
+                        h-full w-full object-cover
+                    "
+                />
+            </button>
 
         </div>
     );
