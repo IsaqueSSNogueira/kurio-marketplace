@@ -4,7 +4,7 @@
 
 **Descubra, colecione e explore o futuro da arte digital.**
 
-Marketplace de NFTs desenvolvido para um desafio técnico de desenvolvimento Front-end.
+Marketplace de NFTs desenvolvido como solução para o **desafio técnico de Desenvolvedor Front-end Júnior da Jungle Gaming**.
 
 [**Acessar aplicação**](https://kurio-marketplace-iota-neon.vercel.app/) · [Arquitetura](./ARCHITECTURE.md) · [Relatório Lighthouse](./reports/lighthouse/SUMMARY.md)
 
@@ -18,6 +18,16 @@ Marketplace de NFTs desenvolvido para um desafio técnico de desenvolvimento Fro
 <img src="./src/assets/readme-img/tela-inicial-1.png" width="100%" alt="Página inicial do marketplace Kurio">
 
 </div>
+
+## Contexto do desafio — Jungle Gaming
+
+O KURIO foi desenvolvido como parte do processo seletivo da **Jungle Gaming**, para a posição de **Desenvolvedor Front-end Júnior**.
+
+A proposta do desafio técnico consiste na construção de um marketplace de NFTs, contemplando os fluxos de descoberta, compra e gerenciamento da conta do colecionador, com interfaces desktop e mobile, APIs simuladas e comunicação em tempo real.
+
+O desenvolvimento foi realizado dentro do prazo de dois dias estabelecido para o desafio, considerando os requisitos técnicos, funcionais e visuais apresentados no enunciado.
+
+Este repositório apresenta a solução desenvolvida para avaliação técnica e não constitui um produto oficial da Jungle Gaming.
 
 ## Sobre o projeto
 
@@ -141,7 +151,7 @@ A interface foi adaptada para dispositivos móveis, considerando navegação, di
 
 ## Processo de desenvolvimento
 
-O desenvolvimento foi organizado a partir da análise dos requisitos do desafio, considerando as dependências entre funcionalidades e o prazo disponível para entrega.
+O desenvolvimento foi organizado a partir da análise dos requisitos do desafio técnico da Jungle Gaming, considerando as dependências entre funcionalidades, a complexidade das tecnologias solicitadas e o prazo disponível para entrega.
 
 As etapas adotadas foram:
 
@@ -462,13 +472,17 @@ A aplicação está disponibilizada publicamente através da Vercel, incluindo o
 
 ## Natureza da aplicação
 
-Este projeto é uma demonstração técnica. Não realiza transações financeiras reais, não se conecta a carteiras externas e não solicita credenciais reais.
+Este projeto foi desenvolvido exclusivamente como demonstração técnica para o processo seletivo da Jungle Gaming.
+
+A aplicação não realiza transações financeiras reais, não se conecta a carteiras externas e não solicita credenciais reais.
 
 ---
 
 <div align="center">
 
 **KURIO — NFT Marketplace**
+
+Desafio técnico de Front-end Júnior — **Jungle Gaming**
 
 Desenvolvido por [Isaque Nogueira](https://github.com/IsaqueSSNogueira).
 
